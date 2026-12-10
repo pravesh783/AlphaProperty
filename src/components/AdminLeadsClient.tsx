@@ -198,7 +198,7 @@ export default function AdminLeadsClient() {
         <div className="wrap" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 16 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
             <Link href="/" className="logo-wrapper">
-              <img src="/images/brand-logo.webp" alt="Alpha Grand" width={130} height={52} />
+              <img src="/images/property-haven-logo.webp" alt="PropertyHaven" width={174} height={34} />
             </Link>
             <span className="mono" style={{ fontSize: 12, color: '#D8B879', letterSpacing: '0.08em', textTransform: 'uppercase' }}>
               SQLite Lead CRM

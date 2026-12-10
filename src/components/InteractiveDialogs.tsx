@@ -23,19 +23,8 @@ export default function InteractiveDialogs({
   const [popupTitle, setPopupTitle] = useState(`Enquire — ${defaultProject}`);
   const [popupSubtitle, setPopupSubtitle] = useState(defaultSubtitle);
 
-  const popupShownRef = useRef(false);
-  const formEngagedRef = useRef(false);
-  const submittedRef = useRef(false);
-  const timerRef = useRef<number | null>(null);
-
   const openEnquiryDialog = useCallback(
     (docType?: string, projName?: string) => {
-      popupShownRef.current = true;
-      if (timerRef.current) {
-        window.clearTimeout(timerRef.current);
-        timerRef.current = null;
-      }
-
       const activeProj = projName || defaultProject;
       setProjectInterest(activeProj);
 
@@ -56,14 +45,6 @@ export default function InteractiveDialogs({
     },
     [defaultProject, defaultSubtitle]
   );
-
-  useEffect(() => {
-    // If user redirected from clicking a hero banner (?enquire=1), open this page's form automatically
-    const params = new URLSearchParams(window.location.search);
-    if (params.get('enquire') === '1') {
-      openEnquiryDialog(`${defaultProject} — Price List & Details`, defaultProject);
-    }
-  }, [defaultProject, openEnquiryDialog]);
 
   useEffect(() => {
     const onCustomOpen = (e: Event) => {
@@ -99,37 +80,8 @@ export default function InteractiveDialogs({
       }
     };
 
-    const onEngaged = () => {
-      formEngagedRef.current = true;
-      if (timerRef.current) {
-        window.clearTimeout(timerRef.current);
-        timerRef.current = null;
-      }
-    };
-
     window.addEventListener('ph:open-enquiry', onCustomOpen);
-    window.addEventListener('ph:form-engaged', onEngaged);
     document.addEventListener('click', onDocumentClick);
-
-    const maybeAutoOpen = () => {
-      if (popupShownRef.current || formEngagedRef.current || submittedRef.current) return;
-      openEnquiryDialog();
-    };
-
-    timerRef.current = window.setTimeout(maybeAutoOpen, 22000);
-
-    const onScrollDepth = () => {
-      if (popupShownRef.current || formEngagedRef.current || submittedRef.current) {
-        window.removeEventListener('scroll', onScrollDepth);
-        return;
-      }
-      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-      if (maxScroll > 0 && window.scrollY / maxScroll >= 0.35) {
-        window.removeEventListener('scroll', onScrollDepth);
-        maybeAutoOpen();
-      }
-    };
-    window.addEventListener('scroll', onScrollDepth, { passive: true });
 
     const cleanups: Array<() => void> = [];
     if (typeof HTMLDialogElement !== 'undefined' && !('closedBy' in HTMLDialogElement.prototype)) {
@@ -157,10 +109,7 @@ export default function InteractiveDialogs({
 
     return () => {
       window.removeEventListener('ph:open-enquiry', onCustomOpen);
-      window.removeEventListener('ph:form-engaged', onEngaged);
-      window.removeEventListener('scroll', onScrollDepth);
       document.removeEventListener('click', onDocumentClick);
-      if (timerRef.current) window.clearTimeout(timerRef.current);
       cleanups.forEach((fn) => fn());
     };
   }, [openEnquiryDialog]);
@@ -273,9 +222,6 @@ export default function InteractiveDialogs({
               submitLabel="Request Callback"
               consentText={`By submitting, you agree to be contacted by our sales team via call/SMS/WhatsApp regarding ${projectInterest}.`}
               autoFocusName
-              onSuccess={() => {
-                submittedRef.current = true;
-              }}
             />
           </div>
         </div>

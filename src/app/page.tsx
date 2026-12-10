@@ -210,7 +210,7 @@ const INVEST_POINTS = [
   {
     num: '04',
     title: 'Three formats, one address',
-    body: 'Retail, food court and Luxury Studio under a single roof are designed to draw different kinds of footfall through the day, rather than depending on one single use.'
+    body: 'Retail, food court and Luxury Suites under a single roof are designed to draw different kinds of footfall through the day, rather than depending on one single use.'
   },
   {
     num: '05',
@@ -245,13 +245,13 @@ const FEATURED_DEVELOPMENTS = [
   },
   {
     id: 'alpha-grand-studio',
-    badge: 'Pre-Leased Studio',
-    title: 'Alpha Grand Studio Apartments',
+    badge: 'Pre-Leased Suite',
+    title: 'Alpha Grand Suites',
     location: 'Alpha 2, Greater Noida',
-    image: '/images/studio-interior-1400w.webp',
-    alt: 'Alpha Grand Studio Apartments 594 sq. ft. luxury studio interior',
+    image: '/images/alpha-suite-overview-1024w.webp',
+    alt: 'Alpha Grand Suites 594 sq. ft. hospitality suite investment by VDM and Flamingo',
     summary:
-      '594 sq. ft. hospitality-led studio investment featuring Country Inn Premier collaboration and ₹70,000* stated monthly rental.',
+      '594 sq. ft. hospitality-led suite investment featuring Country Inn Premier collaboration and ₹70,000* stated monthly rental.',
     specs: [
       { label: 'Super Area', value: '594 Sq. Ft.' },
       { label: 'Starting Price', value: '₹99 Lakhs* Onwards' },
@@ -259,7 +259,7 @@ const FEATURED_DEVELOPMENTS = [
       { label: 'Stated Rental', value: '₹70,000* / Month' }
     ],
     href: '/property/alpha-grand-studio-apartment',
-    ctaLabel: 'Open Studio Page'
+    ctaLabel: 'Open Suites Page'
   },
   {
     id: 'patliputra-signature-park',
@@ -289,7 +289,7 @@ export default function HomePage() {
         '@type': 'Organization',
         name: SITE.name,
         url: `${SITE.url}/`,
-        logo: `${SITE.url}/images/brand-logo.webp`,
+        logo: `${SITE.url}/images/property-haven-logo.webp`,
         contactPoint: {
           '@type': 'ContactPoint',
           telephone: '+91-8882131199',
@@ -303,7 +303,7 @@ export default function HomePage() {
         name: 'Alpha Grand Greater Noida | Retail Shops & Commercial Spaces',
         url: `${SITE.url}/`,
         description:
-          'Explore Alpha Grand Commercial in Alpha 2, Greater Noida featuring high-street retail shops, anchor stores, food court, plus dedicated pages for Alpha Grand Studio Apartments and Patliputra Signature Park.',
+          'Explore Alpha Grand Commercial in Alpha 2, Greater Noida featuring high-street retail shops, anchor stores, food court, plus dedicated pages for Alpha Grand Suites and Patliputra Signature Park.',
         inLanguage: 'en-IN',
         primaryImageOfPage: `${SITE.url}/images/og-banner.jpg`
       }
@@ -328,7 +328,7 @@ export default function HomePage() {
             <span className="highlight-icon" aria-hidden="true">▣</span>
             <div>
               <small>Property Type</small>
-              <strong>Commercial + Studio</strong>
+              <strong>Commercial + Suites</strong>
             </div>
           </div>
 
@@ -428,32 +428,32 @@ export default function HomePage() {
                 type="button"
                 className="ais-image media-zoom-btn"
                 data-full="/images/studio-interior-1400w.webp"
-                data-alt="Alpha Grand Premium Studio Apartments"
-                aria-label="Enlarge Studio Apartments image"
+                data-alt="Alpha Grand Luxury Suites"
+                aria-label="Enlarge Luxury Suites image"
               >
                 <Image
                   src="/images/studio-interior-1400w.webp"
-                  alt="Alpha Grand Studio Apartments"
+                  alt="Alpha Grand Luxury Suites"
                   width={1400}
                   height={1050}
                   sizes="(max-width: 820px) 100vw, 24vw"
                   loading="lazy"
                 />
-                <span className="ais-badge-tag mono">PREMIUM STUDIOS</span>
+                <span className="ais-badge-tag mono">PREMIUM SUITES</span>
               </button>
               <div className="ais-content">
                 <div className="ais-kicker mono">FOR PERSONAL USE &amp; INVESTMENT</div>
-                <h3>STUDIO APARTMENTS</h3>
-                <p>Explore thoughtfully planned studio apartments with contemporary interiors.</p>
+                <h3>LUXURY SUITES</h3>
+                <p>Explore thoughtfully planned luxury suites with contemporary hospitality interiors.</p>
                 <ul>
-                  <li>Efficient studio configuration</li>
-                  <li>Contemporary interiors</li>
-                  <li>Practical, compact layouts</li>
+                  <li>Efficient 594 sq. ft. suite configuration</li>
+                  <li>Contemporary hospitality interiors</li>
+                  <li>Practical, high-yield layouts</li>
                   <li>Suitable for personal use or investment</li>
                 </ul>
                 <div className="ais-buttons">
                   <Link href="/property/alpha-grand-studio-apartment" className="btn btn-primary">
-                    Explore Studio Apartments &rarr;
+                    Explore Luxury Suites &rarr;
                   </Link>
                 </div>
               </div>
@@ -467,7 +467,7 @@ export default function HomePage() {
             <div className="head-row" style={{ marginBottom: 28 }}>
               <div>
                 <div className="eyebrow dark">Page-Wise Offerings</div>
-                <h2>Explore Our Commercial &amp; Studio Properties</h2>
+                <h2>Explore Our Commercial &amp; Suite Properties</h2>
               </div>
               <p className="head-note">
                 Choose a property below to view complete specifications, payment plans, and its dedicated enquiry form.
@@ -545,7 +545,7 @@ export default function HomePage() {
                 <p>
                   Alpha Grand is a commercial development taking shape on the Alpha 2 belt of Greater Noida, built around
                   three uses stacked on one plot: retail shops on the lower levels, a dedicated floor for food and
-                  dining, and Luxury Studio on the floors above.
+                  dining, and Luxury Suites on the floors above.
                 </p>
                 <p>
                   For retail brands, showrooms, and F&amp;B operators, the podium levels offer high-street visibility,
@@ -718,9 +718,9 @@ export default function HomePage() {
                   </a>
                 </div>
                 <p className="consent-line">
-                  Looking for pre-leased studios? Visit our dedicated{' '}
+                  Looking for pre-leased suites? Visit our dedicated{' '}
                   <Link href="/property/alpha-grand-studio-apartment" style={{ textDecoration: 'underline', color: 'var(--copper-500)' }}>
-                    Alpha Grand Studio Apartments
+                    Alpha Grand Suites
                   </Link>{' '}
                   or{' '}
                   <Link href="/property/patliputra-signature-park" style={{ textDecoration: 'underline', color: 'var(--copper-500)' }}>
@@ -998,14 +998,14 @@ export default function HomePage() {
 
               <details name="faq">
                 <summary>
-                  <span>Where can I view Alpha Grand Studio Apartments &amp; Patliputra Signature Park?</span>
+                  <span>Where can I view Alpha Grand Suites &amp; Patliputra Signature Park?</span>
                   <span className="plus" aria-hidden="true">+</span>
                 </summary>
                 <div className="faq-a">
                   <p>
                     Each property has its own dedicated page:{' '}
                     <Link href="/property/alpha-grand-studio-apartment" style={{ textDecoration: 'underline', color: 'var(--copper-500)' }}>
-                      Alpha Grand Studio Apartments
+                      Alpha Grand Suites
                     </Link>{' '}
                     and{' '}
                     <Link href="/property/patliputra-signature-park" style={{ textDecoration: 'underline', color: 'var(--copper-500)' }}>
@@ -1062,7 +1062,7 @@ export default function HomePage() {
               before making any payment or booking decision.
             </p>
             <p>
-              This website is an authorised marketing/information page for Alpha Grand and partner studio offerings on
+              This website is an authorised marketing/information page for Alpha Grand and partner suite offerings on
               propertyhaven.in. Images used are 3D architectural renders for representation only. Layouts,
               specifications, amenities, sizes, availability, and prices are indicative and subject to change without
               notice.
@@ -1082,7 +1082,7 @@ export default function HomePage() {
               <h3>Properties</h3>
               <div className="foot-bottom-links">
                 <Link href="/">Commercial</Link>
-                <Link href="/property/alpha-grand-studio-apartment">Alpha Grand Studio</Link>
+                <Link href="/property/alpha-grand-studio-apartment">Alpha Grand Suites</Link>
                 <Link href="/property/patliputra-signature-park">Patliputra Signature Park</Link>
               </div>
             </div>

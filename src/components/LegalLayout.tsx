@@ -28,7 +28,7 @@ export default function LegalLayout({
         >
           <Link href="/" className="brand">
             <div className="logo-wrapper">
-              <img src="/images/brand-logo.webp" alt="Alpha Grand Logo" width={130} height={52} />
+              <img src="/images/property-haven-logo.webp" alt="PropertyHaven Logo" width={174} height={34} />
             </div>
           </Link>
           <Link

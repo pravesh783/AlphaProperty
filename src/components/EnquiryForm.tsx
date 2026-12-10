@@ -142,6 +142,16 @@ export default function EnquiryForm({
       }
 
       setSubmitted(true);
+      const win = window as Window & { dataLayer?: Array<Record<string, unknown>> };
+      win.dataLayer = win.dataLayer || [];
+      win.dataLayer.push({
+        event: 'generate_lead',
+        project_interest: fixedProject,
+        form_type: variant === 'popup' ? `Popup callback (${fixedProject})` : `Main contact (${fixedProject})`,
+        requested_document: requestedDocument,
+        value: 1,
+        currency: 'INR'
+      });
       onSuccess?.();
       window.setTimeout(() => {
         router.push('/thank-you');

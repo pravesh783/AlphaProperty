@@ -8,17 +8,17 @@ import InteractiveDialogs from '@/components/InteractiveDialogs';
 import { SITE } from '@/lib/site';
 
 export const metadata: Metadata = {
-  title: 'Alpha Grand Studio Apartments | Alpha 2, Greater Noida',
+  title: 'Alpha Grand Luxury Suites | Alpha 2, Greater Noida',
   description:
-    'Explore a 594 sq. ft. pre-leased studio investment at Alpha Grand, Alpha 2, Greater Noida with Country Inn Premier hospitality collaboration, ₹99 Lakhs* onwards, ₹10 Lakhs* booking, and ₹70,000* stated monthly rental.',
+    'Explore a 594 sq. ft. pre-leased suite investment at Alpha Grand, Alpha 2, Greater Noida with Country Inn Premier hospitality collaboration, ₹99 Lakhs* onwards, ₹10 Lakhs* booking, and ₹70,000* stated monthly rental.',
   alternates: { canonical: '/property/alpha-grand-studio-apartment' }
 };
 
-const STUDIO_FEATURES = [
+const SUITE_FEATURES = [
   { title: 'Existing Lease Arrangement', desc: 'Explore the available lease documentation and commercial conditions.' },
   { title: '₹70,000* Stated Monthly Rental', desc: 'Rental amount is subject to the executed lease terms and tenure.' },
-  { title: 'Hospitality Collaboration', desc: 'Country Inn Premier collaboration as presented for the studio floors.' },
-  { title: '594 Sq. Ft. Super Area', desc: 'Efficiently planned luxury studio configuration above the podium.' },
+  { title: 'Hospitality Collaboration', desc: 'Country Inn Premier collaboration as presented for the suite floors.' },
+  { title: '594 Sq. Ft. Super Area', desc: 'Efficiently planned luxury suite configuration above the podium.' },
   { title: 'Alpha 2 Prime Location', desc: 'Located in Greater Noida near Pari Chowk & Aqua Line Metro.' },
   { title: '₹10 Lakhs* Booking Amount', desc: 'Start booking with an initial ₹10 Lakhs* subject to payment schedule.' }
 ];
@@ -29,10 +29,10 @@ const PAYMENT_MILESTONES = [
   { step: 'At possession', pct: '25%' }
 ];
 
-const STUDIO_FAQS = [
+const SUITE_FAQS = [
   {
-    q: 'What is the starting price of Alpha Grand studio apartments?',
-    a: 'Studio units start from ₹99 Lakhs* onwards, depending on floor and configuration. Request the latest unit-wise price sheet from our team.'
+    q: 'What is the starting price of Alpha Grand luxury suites?',
+    a: 'Suite units start from ₹99 Lakhs* onwards, depending on floor and configuration. Request the latest unit-wise price sheet from our team.'
   },
   {
     q: 'What is the booking amount?',
@@ -43,8 +43,8 @@ const STUDIO_FAQS = [
     a: 'The stated monthly rental income is ₹70,000*, subject to the terms and conditions of the lease agreement with Country Inn Premier.'
   },
   {
-    q: 'What is the studio size and payment structure?',
-    a: 'The studio has a super area of 594 Sq. Ft. with a 50% (project schedule) | 25% (top-floor completion) | 25% (at possession) payment plan.'
+    q: 'What is the suite size and payment structure?',
+    a: 'The suite has a super area of 594 Sq. Ft. with a 50% (project schedule) | 25% (top-floor completion) | 25% (at possession) payment plan.'
   },
   {
     q: 'What is the UP RERA number for Alpha Grand?',
@@ -52,34 +52,37 @@ const STUDIO_FAQS = [
   }
 ];
 
-export default function AlphaGrandStudioPage() {
+export default function AlphaGrandSuitePage() {
   return (
     <>
-      <Navbar currentProject="Alpha Grand Studio Apartments" />
+      <Navbar currentProject="Alpha Grand Suites" />
 
       <main>
-        {/* Dedicated Studio Hero + Studio-Only 3-Step Form (NO dropdown) */}
+        {/* Dedicated Suite Hero + Suite-Only 3-Step Form (NO dropdown) */}
         <header className="hero-showcase" id="home">
           <div className="hero-slides">
             <div className="hero-slide is-active">
-              <img
-                src="/images/studio-interior-1400w.webp"
-                alt="Alpha Grand 594 sq. ft. luxury studio apartment in Alpha 2, Greater Noida"
-                fetchPriority="high"
-                decoding="async"
-              />
+              <picture>
+                <source media="(max-width: 768px)" srcSet="/images/alpha-suite-hero-1024w.webp" />
+                <img
+                  src="/images/alpha-suite-hero-1400w.webp"
+                  alt="Alpha Grand 594 sq. ft. luxury suites by VDM and Flamingo in Alpha 2, Greater Noida"
+                  fetchPriority="high"
+                  decoding="async"
+                />
+              </picture>
               <div className="hero-backdrop-gradient" aria-hidden="true" />
             </div>
           </div>
 
           <div className="wrap hero-foreground">
             <div className="hero-left">
-              <div className="hero-eyebrow-pill mono">ALPHA GRAND · ALPHA 2, GREATER NOIDA</div>
+              <div className="hero-eyebrow-pill mono">ALPHA GRAND SUITES · ALPHA 2, GREATER NOIDA</div>
               <h1 className="hero-title">
-                Premium Pre-Leased <span>Studio Apartments</span>
+                Premium Pre-Leased <span>Suites</span>
               </h1>
               <p className="hero-subtitle">
-                A hospitality-led 594 sq. ft. studio investment opportunity in Greater Noida featuring a collaboration
+                A hospitality-led 594 sq. ft. suite investment opportunity in Greater Noida featuring a collaboration
                 with Country Inn Premier and stated monthly rental of ₹70,000* (subject to lease terms).
               </p>
 
@@ -108,11 +111,11 @@ export default function AlphaGrandStudioPage() {
 
             <div className="hero-right">
               <StudioAssessmentForm
-                fixedProject="Alpha Grand Studio Apartments"
-                formTitle="Find Your Studio Apartment"
-                formSubtitle="594 Sq. Ft. Pre-Leased Studio — Tell us your preferences"
-                submitLabel="Get My Studio Details"
-                requestedDocument="Alpha Grand Studio — Lease & Price Details"
+                fixedProject="Alpha Grand Suites"
+                formTitle="Find Your Ideal Suite"
+                formSubtitle="594 Sq. Ft. Pre-Leased Suite — Tell us your preferences"
+                submitLabel="Get My Suite Details"
+                requestedDocument="Alpha Grand Suites — Lease & Price Details"
               />
             </div>
           </div>
@@ -124,10 +127,10 @@ export default function AlphaGrandStudioPage() {
             <div className="about-grid">
               <div className="about-copy">
                 <div className="eyebrow dark">Investment at a Glance</div>
-                <h2>Alpha Grand Studio, Alpha 2 – Greater Noida</h2>
+                <h2>Alpha Grand Suites, Alpha 2 – Greater Noida</h2>
                 <p>
-                  Alpha Grand offers premium studio spaces in Alpha 2, Greater Noida, with a hospitality collaboration
-                  featuring Country Inn Premier. The studio opportunity is positioned for buyers exploring a pre-leased
+                  Alpha Grand offers premium suite spaces in Alpha 2, Greater Noida, with a hospitality collaboration
+                  featuring Country Inn Premier. The suite opportunity is positioned for buyers exploring a pre-leased
                   property with an existing rental arrangement.
                 </p>
                 <p>
@@ -136,8 +139,8 @@ export default function AlphaGrandStudioPage() {
                   investment decision.
                 </p>
                 <dl className="fp-project-specs" style={{ marginTop: 20 }}>
-                  <div className="fp-spec-cell"><dt>Configuration</dt><dd>Premium Studio (Pre-Leased)</dd></div>
-                  <div className="fp-spec-cell"><dt>Studio Super Area</dt><dd>594 Sq. Ft.</dd></div>
+                  <div className="fp-spec-cell"><dt>Configuration</dt><dd>Premium Suite (Pre-Leased)</dd></div>
+                  <div className="fp-spec-cell"><dt>Suite Super Area</dt><dd>594 Sq. Ft.</dd></div>
                   <div className="fp-spec-cell"><dt>Starting Price</dt><dd>₹99 Lakhs* Onwards</dd></div>
                   <div className="fp-spec-cell"><dt>Booking Amount</dt><dd>₹10 Lakhs*</dd></div>
                   <div className="fp-spec-cell"><dt>Stated Monthly Rental</dt><dd>₹70,000*</dd></div>
@@ -149,14 +152,14 @@ export default function AlphaGrandStudioPage() {
                 <button
                   type="button"
                   className="media-zoom-btn"
-                  data-full="/images/overview-elevation-1200w.webp"
-                  data-alt="Alpha Grand Studio Tower Elevation in Alpha 2, Greater Noida"
+                  data-full="/images/alpha-suite-overview-1024w.webp"
+                  data-alt="Alpha Grand by VDM and Flamingo in Alpha 2, Greater Noida"
                 >
                   <Image
-                    src="/images/overview-elevation-1200w.webp"
-                    alt="Alpha Grand Studio Tower Elevation"
-                    width={1200}
-                    height={1200}
+                    src="/images/alpha-suite-overview-1024w.webp"
+                    alt="Alpha Grand by VDM and Flamingo in Alpha 2, Greater Noida"
+                    width={1024}
+                    height={870}
                     sizes="(max-width: 860px) 100vw, 48vw"
                     loading="lazy"
                   />
@@ -171,11 +174,11 @@ export default function AlphaGrandStudioPage() {
         <section id="invest">
           <div className="wrap">
             <div className="head-row">
-              <h2>Why Consider a Pre-Leased Studio?</h2>
-              <p className="head-note">Review the studio features and verify all commercial lease terms before proceeding.</p>
+              <h2>Why Consider a Pre-Leased Suite?</h2>
+              <p className="head-note">Review the suite features and verify all commercial lease terms before proceeding.</p>
             </div>
             <div className="invest-grid">
-              {STUDIO_FEATURES.map((f, idx) => (
+              {SUITE_FEATURES.map((f, idx) => (
                 <div className="invest-item" key={f.title}>
                   <span className="num">0{idx + 1}</span>
                   <h3>{f.title}</h3>
@@ -217,8 +220,8 @@ export default function AlphaGrandStudioPage() {
               <button
                 type="button"
                 className="btn btn-primary popup-trigger"
-                data-project="Alpha Grand Studio Apartments"
-                data-download-type="Alpha Grand Studio — Official Payment Schedule"
+                data-project="Alpha Grand Suites"
+                data-download-type="Alpha Grand Suites — Official Payment Schedule"
               >
                 Request Official Payment Schedule
               </button>
@@ -269,7 +272,7 @@ export default function AlphaGrandStudioPage() {
               </div>
 
               <div>
-                <h3>Other Studio Property</h3>
+                <h3>Other Property</h3>
                 <div className="fp-project-card" style={{ boxShadow: 'none' }}>
                   <div className="fp-project-body">
                     <div className="fp-project-loc mono">Yamuna Expressway</div>
@@ -285,13 +288,13 @@ export default function AlphaGrandStudioPage() {
           </div>
         </section>
 
-        {/* Studio-Only Contact Form */}
+        {/* Suite-Only Contact Form */}
         <section className="cta-section" id="contacts">
           <div className="wrap">
             <div className="cta-grid">
               <div className="cta-copy">
-                <div className="eyebrow">Alpha Grand Studio Apartments</div>
-                <h2>Request Studio Pricing &amp; Lease Details</h2>
+                <div className="eyebrow">Alpha Grand Suites</div>
+                <h2>Request Suite Pricing &amp; Lease Details</h2>
                 <p>
                   Connect with our team for current availability, complete cost sheets, and Country Inn Premier lease
                   documentation.
@@ -303,24 +306,24 @@ export default function AlphaGrandStudioPage() {
               </div>
 
               <ContactFormCard
-                fixedProject="Alpha Grand Studio Apartments"
-                subtitle="Alpha Grand Studio | 594 Sq. Ft. Pre-Leased Studio"
-                submitLabel="Request Studio Details & Lease Info"
-                requestedDocument="Alpha Grand Studio — Price List & Lease Details"
+                fixedProject="Alpha Grand Suites"
+                subtitle="Alpha Grand Suites | 594 Sq. Ft. Pre-Leased Suite"
+                submitLabel="Request Suite Details & Lease Info"
+                requestedDocument="Alpha Grand Suites — Price List & Lease Details"
               />
             </div>
           </div>
         </section>
 
-        {/* Studio FAQs */}
+        {/* Suite FAQs */}
         <section id="faq">
           <div className="wrap">
             <div className="head-row">
-              <h2>Studio Apartment FAQs.</h2>
+              <h2>Luxury Suite FAQs.</h2>
             </div>
             <div className="faq-list">
-              {STUDIO_FAQS.map((item, idx) => (
-                <details key={item.q} name="studio-faq" open={idx === 0}>
+              {SUITE_FAQS.map((item, idx) => (
+                <details key={item.q} name="suite-faq" open={idx === 0}>
                   <summary>
                     <span>{item.q}</span>
                     <span className="plus" aria-hidden="true">+</span>
@@ -366,8 +369,8 @@ export default function AlphaGrandStudioPage() {
       </footer>
 
       <InteractiveDialogs
-        defaultProject="Alpha Grand Studio Apartments"
-        defaultSubtitle="594 Sq. Ft. Pre-Leased Studio — Alpha 2, Greater Noida."
+        defaultProject="Alpha Grand Suites"
+        defaultSubtitle="594 Sq. Ft. Pre-Leased Suite — Alpha 2, Greater Noida."
       />
     </>
   );

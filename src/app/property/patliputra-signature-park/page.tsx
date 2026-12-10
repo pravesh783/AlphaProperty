@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import Navbar from '@/components/Navbar';
-import StudioAssessmentForm from '@/components/StudioAssessmentForm';
+import StudioAssessmentForm, { PATLIPUTRA_BUDGET_OPTIONS } from '@/components/StudioAssessmentForm';
 import ContactFormCard from '@/components/ContactFormCard';
 import InteractiveDialogs from '@/components/InteractiveDialogs';
 import { SITE } from '@/lib/site';
@@ -105,6 +105,7 @@ export default function PatliputraSignatureParkPage() {
                 fixedProject="Patliputra Signature Park"
                 formTitle="Patliputra Signature Park Enquiry"
                 formSubtitle="Yamuna Expressway Studios & 1/2 BHK — Tell us your preferences"
+                budgetOptions={PATLIPUTRA_BUDGET_OPTIONS}
                 submitLabel="Get Patliputra Price List"
                 requestedDocument="Patliputra Signature Park — Brochure & Price List"
               />
@@ -208,10 +209,10 @@ export default function PatliputraSignatureParkPage() {
                 <div className="fp-project-card" style={{ boxShadow: 'none' }}>
                   <div className="fp-project-body">
                     <div className="fp-project-loc mono">Alpha 2, Greater Noida</div>
-                    <h3>Alpha Grand Studio Apartments</h3>
-                    <p>594 sq. ft. pre-leased studio with Country Inn Premier collaboration &amp; ₹70,000* stated monthly rent.</p>
+                    <h3>Alpha Grand Suites</h3>
+                    <p>594 sq. ft. pre-leased suite with Country Inn Premier collaboration &amp; ₹70,000* stated monthly rent.</p>
                     <Link href="/property/alpha-grand-studio-apartment" className="btn btn-primary">
-                      View Alpha Grand Studio &rarr;
+                      View Alpha Grand Suites &rarr;
                     </Link>
                   </div>
                 </div>
@@ -266,7 +267,7 @@ export default function PatliputraSignatureParkPage() {
             </div>
             <div className="foot-bottom-links">
               <Link href="/">Commercial Home</Link>
-              <Link href="/property/alpha-grand-studio-apartment">Alpha Grand Studio</Link>
+              <Link href="/property/alpha-grand-studio-apartment">Alpha Grand Suites</Link>
             </div>
           </div>
           <div className="foot-bottom">

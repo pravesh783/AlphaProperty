@@ -45,7 +45,7 @@ export default function ThankYouPage() {
             marginBottom: 32
           }}
         >
-          <img src="/images/brand-logo.webp" alt="Alpha Grand Logo" width={160} height={63} />
+          <img src="/images/property-haven-logo.webp" alt="PropertyHaven Logo" width={205} height={40} />
         </div>
 
         <div

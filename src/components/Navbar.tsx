@@ -40,13 +40,13 @@ export default function Navbar({ currentProject = 'Alpha Grand Commercial (Retai
       <div className="wrap">
         <Link href="/" className="brand">
           <div className="logo-wrapper">
-            <img src="/images/brand-logo.webp" alt="Alpha Grand Logo" width={160} height={63} decoding="async" />
+            <img src="/images/property-haven-logo.webp" alt="PropertyHaven Logo" width={205} height={40} decoding="async" />
           </div>
         </Link>
 
         <div className="nav-links">
           <Link href="/">Commercial</Link>
-          <Link href="/property/alpha-grand-studio-apartment">Alpha Grand Studio</Link>
+          <Link href="/property/alpha-grand-studio-apartment">Alpha Grand Suites</Link>
           <Link href="/property/patliputra-signature-park">Patliputra Signature Park</Link>
           <a href="#amenities">Amenities</a>
           <a href="#location">Location</a>
@@ -79,7 +79,7 @@ export default function Navbar({ currentProject = 'Alpha Grand Commercial (Retai
 
         <div className="nav-mobile-panel" id="navMobilePanel">
           <Link href="/" onClick={() => setMenuOpen(false)}>Home (Commercial &amp; Retail)</Link>
-          <Link href="/property/alpha-grand-studio-apartment" onClick={() => setMenuOpen(false)}>Alpha Grand Studio Apartments</Link>
+          <Link href="/property/alpha-grand-studio-apartment" onClick={() => setMenuOpen(false)}>Alpha Grand Suites</Link>
           <Link href="/property/patliputra-signature-park" onClick={() => setMenuOpen(false)}>Patliputra Signature Park</Link>
           <a href="#amenities" onClick={() => setMenuOpen(false)}>Amenities</a>
           <a href="#location" onClick={() => setMenuOpen(false)}>Location</a>

@@ -40,7 +40,7 @@ export default function HeroSection() {
       );
       return;
     }
-    router.push(`${currentSlide.targetUrl}?enquire=1`);
+    router.push(currentSlide.targetUrl);
   };
 
   const goPrev = (e: React.MouseEvent) => {

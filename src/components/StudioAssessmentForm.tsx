@@ -7,8 +7,9 @@ import { buildWhatsAppUrl } from '@/lib/site';
 const DEFAULT_STUDIO_PURPOSES = ['Investment', 'Personal Use', 'Rental Income', 'Business / Office Use'];
 export const RETAIL_PURPOSES = ['Retail Shop', 'Brand Showroom', 'Food Court / F&B', 'Commercial Investment'];
 
-// Exact 3 budget options requested
-const BUDGET_OPTIONS = ['₹40–50 Lakh', 'Above ₹50 Lakh', 'Not Decided Yet'];
+// Budget presets
+export const DEFAULT_BUDGET_OPTIONS = ['₹90–99 Lakh', 'Above ₹1 Cr', 'Not Decided Yet'];
+export const PATLIPUTRA_BUDGET_OPTIONS = ['₹60–70 Lakh', 'Above ₹70 Lakh', 'Not Decided Yet'];
 
 const TIMELINE_OPTIONS = ['Immediately', 'Within 1 month', 'Within 3 months', 'Within 6 months', 'Just Exploring'];
 const FINANCING_OPTIONS = ['Self Funded', 'Home Loan', 'Part Payment + Loan', 'Need Financial Guidance'];
@@ -33,6 +34,7 @@ interface StudioAssessmentFormProps {
   formTitle?: string;
   formSubtitle?: string;
   purposeOptions?: string[];
+  budgetOptions?: string[];
   submitLabel?: string;
   requestedDocument?: string;
 }
@@ -42,6 +44,7 @@ export default function StudioAssessmentForm({
   formTitle = 'Find Your Ideal Space',
   formSubtitle = 'Tell us what you are looking for',
   purposeOptions = DEFAULT_STUDIO_PURPOSES,
+  budgetOptions = DEFAULT_BUDGET_OPTIONS,
   submitLabel = 'Get My Details',
   requestedDocument
 }: StudioAssessmentFormProps) {
@@ -54,7 +57,7 @@ export default function StudioAssessmentForm({
 
   const [step, setStep] = useState<1 | 2 | 3>(1);
   const [purpose, setPurpose] = useState(purposeOptions[0]);
-  const [budget, setBudget] = useState(BUDGET_OPTIONS[0]);
+  const [budget, setBudget] = useState(budgetOptions[0]);
   const [timeline, setTimeline] = useState('Within 1 month');
   const [financing, setFinancing] = useState('Self Funded');
   const [city, setCity] = useState('');
@@ -155,6 +158,19 @@ export default function StudioAssessmentForm({
       }
 
       setSubmitted(true);
+      const win = window as Window & { dataLayer?: Array<Record<string, unknown>> };
+      win.dataLayer = win.dataLayer || [];
+      win.dataLayer.push({
+        event: 'generate_lead',
+        project_interest: fixedProject,
+        form_type: `3-Step Assessment (${fixedProject})`,
+        purpose,
+        budget,
+        timeline,
+        financing,
+        value: 1,
+        currency: 'INR'
+      });
       window.dispatchEvent(new CustomEvent('ph:form-engaged'));
       window.setTimeout(() => {
         router.push('/thank-you');
@@ -262,7 +278,7 @@ export default function StudioAssessmentForm({
               <fieldset className="assess-fieldset">
                 <legend>Approximate budget</legend>
                 <div className="assess-radio-grid">
-                  {BUDGET_OPTIONS.map((opt) => (
+                  {budgetOptions.map((opt) => (
                     <label key={opt} className={`assess-radio${budget === opt ? ' checked' : ''}`}>
                       <input
                         type="radio"
