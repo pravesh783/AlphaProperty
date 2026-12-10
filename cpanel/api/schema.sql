@@ -1,0 +1,21 @@
+CREATE TABLE IF NOT EXISTS enquiries (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(120) NOT NULL,
+  phone VARCHAR(20) NOT NULL,
+  email VARCHAR(160) NOT NULL DEFAULT '',
+  city VARCHAR(100) NOT NULL DEFAULT '',
+  project_interest VARCHAR(120) NOT NULL DEFAULT 'Property Haven',
+  purpose VARCHAR(80) NOT NULL DEFAULT '',
+  budget VARCHAR(80) NOT NULL DEFAULT '',
+  timeline VARCHAR(80) NOT NULL DEFAULT '',
+  financing VARCHAR(80) NOT NULL DEFAULT '',
+  requested_document VARCHAR(120) NOT NULL DEFAULT 'General Enquiry',
+  form_type VARCHAR(80) NOT NULL DEFAULT 'Website Enquiry',
+  status VARCHAR(24) NOT NULL DEFAULT 'new',
+  notes TEXT NOT NULL,
+  ip_address VARCHAR(64) NOT NULL DEFAULT '',
+  user_agent VARCHAR(240) NOT NULL DEFAULT '',
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  INDEX idx_status (status),
+  INDEX idx_created_at (created_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

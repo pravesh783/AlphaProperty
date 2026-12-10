@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 550" width="700" height="550" role="img" aria-label="Property Haven First to Third Floor Typical Plan">
+  <rect width="700" height="550" fill="#FBF9F5"/>
+  <rect x="18" y="18" width="664" height="514" fill="#FFFFFF" stroke="#1E1912" stroke-width="2"/>
+  <rect x="26" y="26" width="648" height="498" fill="none" stroke="#C7A15F" stroke-width="1"/>
+  <text x="42" y="56" font-family="Georgia, serif" font-size="18" font-weight="700" fill="#1E1912">PROPERTY HAVEN — 1ST TO 3RD FLOOR (TYPICAL)</text>
+  <text x="42" y="75" font-family="monospace" font-size="11" fill="#B58A4A">36 RETAIL &amp; SHOWROOM UNITS PER FLOOR · WING-WISE LIFT LOBBIES &amp; WASHROOMS · 1.8M–2.1M BALCONIES</text>
+
+  <!-- Perimeter Wide Balcony -->
+  <rect x="42" y="96" width="616" height="388" fill="#FAF6EE" stroke="#C7A15F" stroke-dasharray="6 3"/>
+  <text x="350" y="113" text-anchor="middle" font-family="monospace" font-size="9.5" fill="#B58A4A">1.8M – 2.1M PERIMETER RETAIL BALCONY</text>
+
+  <!-- Left Wing 18 Units -->
+  <g fill="#FFFFFF" stroke="#1E1912" stroke-width="1.2" font-family="monospace" font-size="9">
+    <rect x="58" y="124" width="68" height="52"/><text x="92" y="154" text-anchor="middle" fill="#1E1912" stroke="none">U-01</text>
+    <rect x="126" y="124" width="68" height="52"/><text x="160" y="154" text-anchor="middle" fill="#1E1912" stroke="none">U-02</text>
+    <rect x="194" y="124" width="68" height="52"/><text x="228" y="154" text-anchor="middle" fill="#1E1912" stroke="none">U-03</text>
+
+    <rect x="58" y="176" width="68" height="52"/><text x="92" y="206" text-anchor="middle" fill="#1E1912" stroke="none">U-04</text>
+    <rect x="126" y="176" width="68" height="52"/><text x="160" y="206" text-anchor="middle" fill="#1E1912" stroke="none">U-05</text>
+    <rect x="194" y="176" width="68" height="52"/><text x="228" y="206" text-anchor="middle" fill="#1E1912" stroke="none">U-06</text>
+
+    <!-- Wing A Lift Lobby + Washrooms -->
+    <rect x="58" y="242" width="102" height="54" fill="#0A1826"/><text x="109" y="272" text-anchor="middle" fill="#D8B879" stroke="none">WING A LIFTS</text>
+    <rect x="160" y="242" width="102" height="54" fill="#E8F0EA" stroke="#5B7A63"/><text x="211" y="272" text-anchor="middle" fill="#1E1912" stroke="none">WASHROOMS</text>
+
+    <rect x="58" y="310" width="68" height="52"/><text x="92" y="340" text-anchor="middle" fill="#1E1912" stroke="none">U-07</text>
+    <rect x="126" y="310" width="68" height="52"/><text x="160" y="340" text-anchor="middle" fill="#1E1912" stroke="none">U-08</text>
+    <rect x="194" y="310" width="68" height="52"/><text x="228" y="340" text-anchor="middle" fill="#1E1912" stroke="none">U-09</text>
+
+    <rect x="58" y="362" width="68" height="52"/><text x="92" y="392" text-anchor="middle" fill="#1E1912" stroke="none">U-10</text>
+    <rect x="126" y="362" width="68" height="52"/><text x="160" y="392" text-anchor="middle" fill="#1E1912" stroke="none">U-11</text>
+    <rect x="194" y="362" width="68" height="52"/><text x="228" y="392" text-anchor="middle" fill="#1E1912" stroke="none">U-12</text>
+
+    <rect x="58" y="414" width="204" height="50" fill="#F4EDE0"/><text x="160" y="443" text-anchor="middle" fill="#1E1912" stroke="none">SHOWROOM BLOCK U-13 TO U-18</text>
+  </g>
+
+  <!-- Central Atrium Cutout -->
+  <rect x="278" y="124" width="144" height="340" rx="8" fill="#EFE7D8" stroke="#B58A4A" stroke-width="1.5"/>
+  <rect x="296" y="174" width="108" height="200" rx="6" fill="#FFFFFF" stroke="#5B7A63" stroke-dasharray="5 3"/>
+  <text x="350" y="264" text-anchor="middle" font-family="Georgia, serif" font-size="13" font-weight="700" fill="#1E1912">ATRIUM</text>
+  <text x="350" y="282" text-anchor="middle" font-family="Georgia, serif" font-size="13" font-weight="700" fill="#1E1912">CUTOUT</text>
+  <text x="350" y="302" text-anchor="middle" font-family="monospace" font-size="9.5" fill="#5B7A63">OPEN TO SKY LIGHT</text>
+
+  <!-- Right Wing 18 Units -->
+  <g fill="#FFFFFF" stroke="#1E1912" stroke-width="1.2" font-family="monospace" font-size="9">
+    <rect x="438" y="124" width="68" height="52"/><text x="472" y="154" text-anchor="middle" fill="#1E1912" stroke="none">U-19</text>
+    <rect x="506" y="124" width="68" height="52"/><text x="540" y="154" text-anchor="middle" fill="#1E1912" stroke="none">U-20</text>
+    <rect x="574" y="124" width="68" height="52"/><text x="608" y="154" text-anchor="middle" fill="#1E1912" stroke="none">U-21</text>
+
+    <rect x="438" y="176" width="68" height="52"/><text x="472" y="206" text-anchor="middle" fill="#1E1912" stroke="none">U-22</text>
+    <rect x="506" y="176" width="68" height="52"/><text x="540" y="206" text-anchor="middle" fill="#1E1912" stroke="none">U-23</text>
+    <rect x="574" y="176" width="68" height="52"/><text x="608" y="206" text-anchor="middle" fill="#1E1912" stroke="none">U-24</text>
+
+    <!-- Wing B Lift Lobby + Washrooms -->
+    <rect x="438" y="242" width="102" height="54" fill="#E8F0EA" stroke="#5B7A63"/><text x="489" y="272" text-anchor="middle" fill="#1E1912" stroke="none">WASHROOMS</text>
+    <rect x="540" y="242" width="102" height="54" fill="#0A1826"/><text x="591" y="272" text-anchor="middle" fill="#D8B879" stroke="none">WING B LIFTS</text>
+
+    <rect x="438" y="310" width="68" height="52"/><text x="472" y="340" text-anchor="middle" fill="#1E1912" stroke="none">U-25</text>
+    <rect x="506" y="310" width="68" height="52"/><text x="540" y="340" text-anchor="middle" fill="#1E1912" stroke="none">U-26</text>
+    <rect x="574" y="310" width="68" height="52"/><text x="608" y="340" text-anchor="middle" fill="#1E1912" stroke="none">U-27</text>
+
+    <rect x="438" y="362" width="68" height="52"/><text x="472" y="392" text-anchor="middle" fill="#1E1912" stroke="none">U-28</text>
+    <rect x="506" y="362" width="68" height="52"/><text x="540" y="392" text-anchor="middle" fill="#1E1912" stroke="none">U-29</text>
+    <rect x="574" y="362" width="68" height="52"/><text x="608" y="392" text-anchor="middle" fill="#1E1912" stroke="none">U-30</text>
+
+    <rect x="438" y="414" width="204" height="50" fill="#F4EDE0"/><text x="540" y="443" text-anchor="middle" fill="#1E1912" stroke="none">SHOWROOM BLOCK U-31 TO U-36</text>
+  </g>
+
+  <text x="42" y="510" font-family="monospace" font-size="9.5" fill="#777">INDICATIVE ARCHITECTURAL SCHEMATIC · PROPERTYHAVEN.IN · NOT TO SCALE</text>
+</svg>

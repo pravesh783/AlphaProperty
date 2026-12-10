@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 550" width="700" height="550" role="img" aria-label="Property Haven Lower Ground Floor Plan">
+  <rect width="700" height="550" fill="#FBF9F5"/>
+  <rect x="18" y="18" width="664" height="514" fill="#FFFFFF" stroke="#1E1912" stroke-width="2"/>
+  <rect x="26" y="26" width="648" height="498" fill="none" stroke="#C7A15F" stroke-width="1"/>
+  <text x="42" y="56" font-family="Georgia, serif" font-size="18" font-weight="700" fill="#1E1912">PROPERTY HAVEN — LOWER GROUND FLOOR</text>
+  <text x="42" y="75" font-family="monospace" font-size="11" fill="#B58A4A">3 ANCHOR STORES (STORE-01 TO 03) · 21 RETAIL UNITS (L-01 TO L-21) · CENTRAL ATRIUM · 4 LIFTS + 2 CAR LIFTS</text>
+
+  <!-- Anchor Stores Top -->
+  <rect x="42" y="98" width="188" height="125" fill="#F4EDE0" stroke="#1E1912" stroke-width="1.5"/>
+  <text x="136" y="155" text-anchor="middle" font-family="Georgia, serif" font-size="15" font-weight="700" fill="#1E1912">ANCHOR STORE-01</text>
+  <text x="136" y="176" text-anchor="middle" font-family="monospace" font-size="10.5" fill="#4A4234">Hypermarket / Anchor</text>
+
+  <rect x="256" y="98" width="188" height="125" fill="#F4EDE0" stroke="#1E1912" stroke-width="1.5"/>
+  <text x="350" y="155" text-anchor="middle" font-family="Georgia, serif" font-size="15" font-weight="700" fill="#1E1912">ANCHOR STORE-02</text>
+  <text x="350" y="176" text-anchor="middle" font-family="monospace" font-size="10.5" fill="#4A4234">Flagship Showroom</text>
+
+  <rect x="470" y="98" width="188" height="125" fill="#F4EDE0" stroke="#1E1912" stroke-width="1.5"/>
+  <text x="564" y="155" text-anchor="middle" font-family="Georgia, serif" font-size="15" font-weight="700" fill="#1E1912">ANCHOR STORE-03</text>
+  <text x="564" y="176" text-anchor="middle" font-family="monospace" font-size="10.5" fill="#4A4234">Lifestyle Anchor</text>
+
+  <!-- Corridor band -->
+  <rect x="42" y="232" width="616" height="28" fill="#EFE7D8" stroke="#D8B879" stroke-dasharray="4 3"/>
+  <text x="350" y="250" text-anchor="middle" font-family="monospace" font-size="10" fill="#4A4234">2.1M WIDE RETAIL PROMENADE CORRIDOR</text>
+
+  <!-- Left Wing Shops L-01 to L-10 -->
+  <g fill="#FAF6EE" stroke="#1E1912" stroke-width="1.2" font-family="monospace" font-size="9.5">
+    <rect x="42" y="268" width="62" height="58"/><text x="73" y="301" text-anchor="middle" fill="#1E1912" stroke="none">L-01</text>
+    <rect x="104" y="268" width="62" height="58"/><text x="135" y="301" text-anchor="middle" fill="#1E1912" stroke="none">L-02</text>
+    <rect x="166" y="268" width="62" height="58"/><text x="197" y="301" text-anchor="middle" fill="#1E1912" stroke="none">L-03</text>
+    <rect x="42" y="326" width="62" height="58"/><text x="73" y="359" text-anchor="middle" fill="#1E1912" stroke="none">L-04</text>
+    <rect x="104" y="326" width="62" height="58"/><text x="135" y="359" text-anchor="middle" fill="#1E1912" stroke="none">L-05</text>
+    <rect x="166" y="326" width="62" height="58"/><text x="197" y="359" text-anchor="middle" fill="#1E1912" stroke="none">L-06</text>
+    <rect x="42" y="384" width="62" height="58"/><text x="73" y="417" text-anchor="middle" fill="#1E1912" stroke="none">L-07</text>
+    <rect x="104" y="384" width="62" height="58"/><text x="135" y="417" text-anchor="middle" fill="#1E1912" stroke="none">L-08</text>
+    <rect x="166" y="384" width="62" height="58"/><text x="197" y="417" text-anchor="middle" fill="#1E1912" stroke="none">L-09</text>
+    <rect x="42" y="442" width="186" height="44"/><text x="135" y="468" text-anchor="middle" fill="#1E1912" stroke="none">L-10 &amp; L-11 CORNER RETAIL</text>
+  </g>
+
+  <!-- Central Atrium + Lift Cores -->
+  <rect x="242" y="268" width="216" height="142" rx="8" fill="#E8F0EA" stroke="#5B7A63" stroke-width="1.6"/>
+  <ellipse cx="350" cy="339" rx="74" ry="44" fill="#FFFFFF" stroke="#5B7A63" stroke-dasharray="5 3"/>
+  <text x="350" y="335" text-anchor="middle" font-family="Georgia, serif" font-size="14" font-weight="700" fill="#1E1912">CENTRAL ATRIUM</text>
+  <text x="350" y="354" text-anchor="middle" font-family="monospace" font-size="10" fill="#5B7A63">DAYLIGHT COURT &amp; ESCALATORS</text>
+
+  <!-- Lift & Car Lift Core -->
+  <rect x="242" y="420" width="104" height="66" fill="#0A1826"/>
+  <text x="294" y="449" text-anchor="middle" font-family="monospace" font-size="10" fill="#D8B879">4 PASSENGER</text>
+  <text x="294" y="465" text-anchor="middle" font-family="monospace" font-size="10" fill="#F8F3EA">LIFTS CORE</text>
+  <rect x="354" y="420" width="104" height="66" fill="#1E1912"/>
+  <text x="406" y="449" text-anchor="middle" font-family="monospace" font-size="10" fill="#D8B879">2 CAR LIFTS</text>
+  <text x="406" y="465" text-anchor="middle" font-family="monospace" font-size="10" fill="#F8F3EA">PARKING ACCESS</text>
+
+  <!-- Right Wing Shops L-12 to L-21 -->
+  <g fill="#FAF6EE" stroke="#1E1912" stroke-width="1.2" font-family="monospace" font-size="9.5">
+    <rect x="472" y="268" width="62" height="58"/><text x="503" y="301" text-anchor="middle" fill="#1E1912" stroke="none">L-12</text>
+    <rect x="534" y="268" width="62" height="58"/><text x="565" y="301" text-anchor="middle" fill="#1E1912" stroke="none">L-13</text>
+    <rect x="596" y="268" width="62" height="58"/><text x="627" y="301" text-anchor="middle" fill="#1E1912" stroke="none">L-14</text>
+    <rect x="472" y="326" width="62" height="58"/><text x="503" y="359" text-anchor="middle" fill="#1E1912" stroke="none">L-15</text>
+    <rect x="534" y="326" width="62" height="58"/><text x="565" y="359" text-anchor="middle" fill="#1E1912" stroke="none">L-16</text>
+    <rect x="596" y="326" width="62" height="58"/><text x="627" y="359" text-anchor="middle" fill="#1E1912" stroke="none">L-17</text>
+    <rect x="472" y="384" width="62" height="58"/><text x="503" y="417" text-anchor="middle" fill="#1E1912" stroke="none">L-18</text>
+    <rect x="534" y="384" width="62" height="58"/><text x="565" y="417" text-anchor="middle" fill="#1E1912" stroke="none">L-19</text>
+    <rect x="596" y="384" width="62" height="58"/><text x="627" y="417" text-anchor="middle" fill="#1E1912" stroke="none">L-20</text>
+    <rect x="472" y="442" width="186" height="44"/><text x="565" y="468" text-anchor="middle" fill="#1E1912" stroke="none">L-21 CORNER RETAIL + SERVICE</text>
+  </g>
+
+  <text x="42" y="510" font-family="monospace" font-size="9.5" fill="#777">INDICATIVE ARCHITECTURAL SCHEMATIC · PROPERTYHAVEN.IN · NOT TO SCALE</text>
+</svg>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 550" width="750" height="550" role="img" aria-label="Property Haven Fourth Floor Food Court and Banquet Plan">
+  <rect width="750" height="550" fill="#FBF9F5"/>
+  <rect x="18" y="18" width="714" height="514" fill="#FFFFFF" stroke="#1E1912" stroke-width="2"/>
+  <rect x="26" y="26" width="698" height="498" fill="none" stroke="#C7A15F" stroke-width="1"/>
+  <text x="42" y="56" font-family="Georgia, serif" font-size="18" font-weight="700" fill="#1E1912">PROPERTY HAVEN — FOURTH FLOOR (F&amp;B &amp; BANQUET)</text>
+  <text x="42" y="75" font-family="monospace" font-size="11" fill="#B58A4A">DEDICATED FOOD COURT · TWO GRAND BANQUET &amp; RESTAURANT HALLS · OUTDOOR SKY TERRACE SEATING</text>
+
+  <!-- Hall 01 -->
+  <rect x="42" y="102" width="290" height="295" fill="#F4EDE0" stroke="#1E1912" stroke-width="1.6"/>
+  <rect x="58" y="118" width="258" height="72" fill="#FFFFFF" stroke="#C7A15F"/>
+  <text x="187" y="150" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="700" fill="#B58A4A">F&amp;B COUNTERS &amp; CULINARY KITCHENS</text>
+  <text x="187" y="168" text-anchor="middle" font-family="monospace" font-size="9.5" fill="#4A4234">Exhaust &amp; Service Shaft Zone</text>
+  <text x="187" y="254" text-anchor="middle" font-family="Georgia, serif" font-size="18" font-weight="700" fill="#1E1912">FOOD COURT &amp;</text>
+  <text x="187" y="278" text-anchor="middle" font-family="Georgia, serif" font-size="18" font-weight="700" fill="#1E1912">RESTAURANT HALL 01</text>
+  <text x="187" y="304" text-anchor="middle" font-family="monospace" font-size="10.5" fill="#4A4234">Multi-Cuisine Dining · Seating Deck</text>
+
+  <!-- Central Circulation & Service Core -->
+  <rect x="344" y="102" width="62" height="295" fill="#0A1826"/>
+  <text x="375" y="236" text-anchor="middle" font-family="monospace" font-size="10" fill="#D8B879" transform="rotate(-90 375 236)">LIFT LOBBY · PRE-FUNCTION · WASHROOMS</text>
+
+  <!-- Hall 02 -->
+  <rect x="418" y="102" width="290" height="295" fill="#F4EDE0" stroke="#1E1912" stroke-width="1.6"/>
+  <rect x="434" y="118" width="258" height="72" fill="#FFFFFF" stroke="#C7A15F"/>
+  <text x="563" y="150" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="700" fill="#B58A4A">BANQUET KITCHEN &amp; BACK-OF-HOUSE</text>
+  <text x="563" y="168" text-anchor="middle" font-family="monospace" font-size="9.5" fill="#4A4234">Dedicated Service Elevator Access</text>
+  <text x="563" y="254" text-anchor="middle" font-family="Georgia, serif" font-size="18" font-weight="700" fill="#1E1912">BANQUET &amp;</text>
+  <text x="563" y="278" text-anchor="middle" font-family="Georgia, serif" font-size="18" font-weight="700" fill="#1E1912">EVENTS HALL 02</text>
+  <text x="563" y="304" text-anchor="middle" font-family="monospace" font-size="10.5" fill="#4A4234">Corporate &amp; Social Events Floor</text>
+
+  <!-- Landscaped Sky Terrace Strip -->
+  <rect x="42" y="410" width="666" height="74" rx="6" fill="#E8F0EA" stroke="#5B7A63" stroke-width="1.5"/>
+  <text x="375" y="444" text-anchor="middle" font-family="Georgia, serif" font-size="15" font-weight="700" fill="#1E1912">LANDSCAPED OPEN-AIR DINING &amp; SKY TERRACE</text>
+  <text x="375" y="465" text-anchor="middle" font-family="monospace" font-size="10" fill="#5B7A63">PLANTED STEPPED DECK · ALFRESCO SEATING · PANORAMIC VIEWS</text>
+
+  <text x="42" y="510" font-family="monospace" font-size="9.5" fill="#777">INDICATIVE ARCHITECTURAL SCHEMATIC · PROPERTYHAVEN.IN · NOT TO SCALE</text>
+</svg>

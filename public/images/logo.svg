@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 308 56" width="308" height="56" role="img" aria-label="Property Haven">
+  <rect width="308" height="56" fill="none"/>
+  <g transform="translate(6, 7)">
+    <rect x="0" y="2" width="40" height="40" rx="6" fill="#0A1826"/>
+    <path d="M10 33V15l10-6 10 6v18" fill="none" stroke="#C7A15F" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M15 33V21h10v12" fill="none" stroke="#F8F3EA" stroke-width="1.8" stroke-linejoin="round"/>
+    <line x1="20" y1="9" x2="20" y2="21" stroke="#D8B879" stroke-width="1.5"/>
+  </g>
+  <text x="58" y="27" font-family="Georgia, 'Times New Roman', serif" font-size="19" font-weight="700" letter-spacing="1" fill="#0A1826">PROPERTY HAVEN</text>
+  <text x="59" y="42" font-family="'Courier New', monospace" font-size="9.5" font-weight="600" letter-spacing="2.2" fill="#B58A4A">RETAIL · DINING · STUDIOS</text>
+</svg>
