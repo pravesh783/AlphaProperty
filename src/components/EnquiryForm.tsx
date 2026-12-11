@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { buildWhatsAppUrl } from '@/lib/site';
 import {
@@ -61,8 +62,6 @@ export default function EnquiryForm({
   );
 
   const [values, setValues] = useState({ name: '', phone: '', email: '', city: '', message: '', botcheck: '' });
-  const [draftOptIn, setDraftOptIn] = useState(false);
-  const [draftSavedAt, setDraftSavedAt] = useState<string>('');
   const [errors, setErrors] = useState<Partial<Record<FieldKey, string>>>({});
   const [touched, setTouched] = useState<Partial<Record<FieldKey, boolean>>>({});
   const [submitting, setSubmitting] = useState(false);
@@ -86,13 +85,13 @@ export default function EnquiryForm({
       form_type: variant === 'popup' ? `Popup callback (${fixedProject})` : `Main contact (${fixedProject})`,
       submission_state: state,
       draft_token: getOrCreateDraftToken(storageKey),
-      draft_opted_in: draftOptIn
+      draft_opted_in: true
     }),
-    [values, fixedProject, requestedDocument, variant, storageKey, draftOptIn]
+    [values, fixedProject, requestedDocument, variant, storageKey]
   );
 
   useEffect(() => {
-    if (submittedRef.current || !draftOptIn) {
+    if (submittedRef.current) {
       latestDraftRef.current = null;
       return;
     }
@@ -107,12 +106,9 @@ export default function EnquiryForm({
     if (debounceTimerRef.current) {
       window.clearTimeout(debounceTimerRef.current);
     }
-    debounceTimerRef.current = window.setTimeout(async () => {
+    debounceTimerRef.current = window.setTimeout(() => {
       if (submittedRef.current) return;
-      const ok = await saveDraftRequest(getEnquiryEndpoint(), payload);
-      if (ok && !submittedRef.current) {
-        setDraftSavedAt(new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }));
-      }
+      void saveDraftRequest(getEnquiryEndpoint(), payload);
     }, 1000);
 
     return () => {
@@ -120,7 +116,7 @@ export default function EnquiryForm({
         window.clearTimeout(debounceTimerRef.current);
       }
     };
-  }, [buildDraftPayload, draftOptIn]);
+  }, [buildDraftPayload]);
 
   useEffect(() => {
     const flushBeacon = () => {
@@ -283,7 +279,6 @@ export default function EnquiryForm({
   const emailId = `${uid}-email`;
   const cityId = `${uid}-city`;
   const messageId = `${uid}-message`;
-  const optInId = `${uid}-draft-optin`;
 
   const nameField = (
     <div className={`field${errors.name ? ' invalid' : ''}`}>
@@ -460,24 +455,17 @@ export default function EnquiryForm({
         </>
       )}
 
-      <label htmlFor={optInId} className="draft-optin-label">
-        <input
-          id={optInId}
-          type="checkbox"
-          checked={draftOptIn}
-          onChange={(e) => setDraftOptIn(e.target.checked)}
-        />
-        <span>Save my contact details as a recoverable draft if I leave before submitting</span>
-      </label>
-      {draftOptIn && draftSavedAt && (
-        <p className="draft-status-note">Draft saved at {draftSavedAt} — submitting will finalize this record.</p>
-      )}
-
       <button type="submit" className="btn btn-primary btn-block" disabled={submitting}>
         {submitting ? 'Saving Enquiry…' : submitLabel}
       </button>
 
-      <p className="consent-line">{consentText}</p>
+      <p className="consent-line">
+        {consentText}{' '}
+        <Link href="/privacy" style={{ textDecoration: 'underline' }}>
+          Privacy Policy
+        </Link>
+        .
+      </p>
       {serverError && (
         <p className="form-error-msg" role="alert">
           {serverError}

@@ -337,7 +337,7 @@ export default function AdminLeadsClient() {
         <p style={{ fontSize: 13.5, color: '#4A4234', marginBottom: 18 }}>
           {crmTab === 'submitted'
             ? 'Showing completed enquiries submitted by customers. Records cannot be deleted for audit integrity.'
-            : 'Showing opted-in incomplete form drafts from visitors who entered details and left before clicking Submit. If they later submit, their draft automatically upgrades to Submitted Leads without duplicating.'}
+            : 'Showing incomplete form drafts from visitors who entered details and left before clicking Submit. If they later submit, their draft automatically upgrades to Submitted Leads without duplicating.'}
         </p>
 
         {/* KPI Cards */}

@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { buildWhatsAppUrl } from '@/lib/site';
 import {
@@ -80,8 +81,6 @@ export default function StudioAssessmentForm({
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
-  const [draftOptIn, setDraftOptIn] = useState(false);
-  const [draftSavedAt, setDraftSavedAt] = useState('');
   const [botcheck, setBotcheck] = useState('');
 
   const [errors, setErrors] = useState<{ name?: string; phone?: string; email?: string }>({});
@@ -110,7 +109,7 @@ export default function StudioAssessmentForm({
       form_type: `3-Step Assessment (${fixedProject})`,
       submission_state: state,
       draft_token: getOrCreateDraftToken(storageKey),
-      draft_opted_in: draftOptIn
+      draft_opted_in: true
     }),
     [
       name,
@@ -125,13 +124,12 @@ export default function StudioAssessmentForm({
       financing,
       botcheck,
       requestedDocument,
-      storageKey,
-      draftOptIn
+      storageKey
     ]
   );
 
   useEffect(() => {
-    if (submittedRef.current || !draftOptIn) {
+    if (submittedRef.current) {
       latestDraftRef.current = null;
       return;
     }
@@ -146,12 +144,9 @@ export default function StudioAssessmentForm({
     if (debounceTimerRef.current) {
       window.clearTimeout(debounceTimerRef.current);
     }
-    debounceTimerRef.current = window.setTimeout(async () => {
+    debounceTimerRef.current = window.setTimeout(() => {
       if (submittedRef.current) return;
-      const ok = await saveDraftRequest(getEnquiryEndpoint(), payload);
-      if (ok && !submittedRef.current) {
-        setDraftSavedAt(new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }));
-      }
+      void saveDraftRequest(getEnquiryEndpoint(), payload);
     }, 1000);
 
     return () => {
@@ -159,7 +154,7 @@ export default function StudioAssessmentForm({
         window.clearTimeout(debounceTimerRef.current);
       }
     };
-  }, [buildDraftPayload, draftOptIn]);
+  }, [buildDraftPayload]);
 
   useEffect(() => {
     const flushBeacon = () => {
@@ -559,21 +554,6 @@ export default function StudioAssessmentForm({
                 />
               </div>
 
-              <label htmlFor={`${uid}-draft-optin`} className="draft-optin-label">
-                <input
-                  id={`${uid}-draft-optin`}
-                  type="checkbox"
-                  checked={draftOptIn}
-                  onChange={(e) => setDraftOptIn(e.target.checked)}
-                />
-                <span>Save my contact details as a recoverable draft if I leave before submitting</span>
-              </label>
-              {draftOptIn && draftSavedAt && (
-                <p className="draft-status-note">
-                  Draft saved at {draftSavedAt} — submitting will finalize this record.
-                </p>
-              )}
-
               {serverError && (
                 <p className="assess-err" role="alert" style={{ marginBottom: 10 }}>
                   {serverError}
@@ -596,7 +576,10 @@ export default function StudioAssessmentForm({
               <rect x="4" y="11" width="16" height="10" rx="2" />
               <path d="M8 11V7a4 4 0 018 0v4" />
             </svg>
-            Your information is kept confidential.
+            Your information is kept confidential ·{' '}
+            <Link href="/privacy" style={{ textDecoration: 'underline' }}>
+              Privacy Policy
+            </Link>
           </p>
         </form>
       )}
