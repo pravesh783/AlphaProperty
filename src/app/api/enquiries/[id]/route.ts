@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { deleteEnquiry, EnquiryStatus, updateEnquiry } from '@/lib/db';
+import { EnquiryStatus, updateEnquiry } from '@/lib/db';
 import { isAdminAuthorized } from '@/lib/auth';
 
 export const runtime = 'nodejs';
@@ -40,26 +40,4 @@ export async function PATCH(
   }
 
   return NextResponse.json({ success: true, enquiry: updated });
-}
-
-export async function DELETE(
-  request: NextRequest,
-  context: { params: Promise<{ id: string }> }
-) {
-  if (!isAdminAuthorized(request)) {
-    return NextResponse.json({ success: false, message: 'Unauthorized' }, { status: 401 });
-  }
-
-  const { id: rawId } = await context.params;
-  const id = Number(rawId);
-  if (!Number.isInteger(id) || id <= 0) {
-    return NextResponse.json({ success: false, message: 'Invalid enquiry ID.' }, { status: 400 });
-  }
-
-  const deleted = deleteEnquiry(id);
-  if (!deleted) {
-    return NextResponse.json({ success: false, message: 'Enquiry not found.' }, { status: 404 });
-  }
-
-  return NextResponse.json({ success: true });
 }

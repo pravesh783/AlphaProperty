@@ -54,10 +54,11 @@ function ph_db(): array
         $pdo->exec("
             CREATE TABLE IF NOT EXISTS enquiries (
                 id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
-                name VARCHAR(120) NOT NULL,
-                phone VARCHAR(20) NOT NULL,
+                name VARCHAR(120) NOT NULL DEFAULT '',
+                phone VARCHAR(20) NOT NULL DEFAULT '',
                 email VARCHAR(160) NOT NULL DEFAULT '',
                 city VARCHAR(100) NOT NULL DEFAULT '',
+                message VARCHAR(1000) NOT NULL DEFAULT '',
                 project_interest VARCHAR(120) NOT NULL DEFAULT 'Property Haven',
                 purpose VARCHAR(80) NOT NULL DEFAULT '',
                 budget VARCHAR(80) NOT NULL DEFAULT '',
@@ -66,11 +67,17 @@ function ph_db(): array
                 requested_document VARCHAR(120) NOT NULL DEFAULT 'General Enquiry',
                 form_type VARCHAR(80) NOT NULL DEFAULT 'Website Enquiry',
                 status VARCHAR(24) NOT NULL DEFAULT 'new',
+                submission_state VARCHAR(24) NOT NULL DEFAULT 'submitted',
+                draft_token VARCHAR(64) NOT NULL DEFAULT '',
+                draft_opted_in TINYINT(1) NOT NULL DEFAULT 0,
                 notes TEXT NOT NULL,
                 ip_address VARCHAR(64) NOT NULL DEFAULT '',
                 user_agent VARCHAR(240) NOT NULL DEFAULT '',
                 created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+                updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
                 INDEX idx_status (status),
+                INDEX idx_submission_state (submission_state),
+                INDEX idx_draft_token (draft_token),
                 INDEX idx_created_at (created_at)
             ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
         ");
@@ -80,11 +87,16 @@ function ph_db(): array
             $existingCols[$colRow['Field']] = true;
         }
         $missingCols = [
-            'project_interest' => "VARCHAR(120) NOT NULL DEFAULT 'Property Haven' AFTER city",
+            'message' => "VARCHAR(1000) NOT NULL DEFAULT '' AFTER city",
+            'project_interest' => "VARCHAR(120) NOT NULL DEFAULT 'Property Haven' AFTER message",
             'purpose' => "VARCHAR(80) NOT NULL DEFAULT '' AFTER project_interest",
             'budget' => "VARCHAR(80) NOT NULL DEFAULT '' AFTER purpose",
             'timeline' => "VARCHAR(80) NOT NULL DEFAULT '' AFTER budget",
             'financing' => "VARCHAR(80) NOT NULL DEFAULT '' AFTER timeline",
+            'submission_state' => "VARCHAR(24) NOT NULL DEFAULT 'submitted' AFTER status",
+            'draft_token' => "VARCHAR(64) NOT NULL DEFAULT '' AFTER submission_state",
+            'draft_opted_in' => "TINYINT(1) NOT NULL DEFAULT 0 AFTER draft_token",
+            'updated_at' => "TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP AFTER created_at",
         ];
         foreach ($missingCols as $colName => $colDef) {
             if (!isset($existingCols[$colName])) {
@@ -107,10 +119,11 @@ function ph_db(): array
     $pdo->exec("
         CREATE TABLE IF NOT EXISTS enquiries (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
-            name TEXT NOT NULL,
-            phone TEXT NOT NULL,
+            name TEXT NOT NULL DEFAULT '',
+            phone TEXT NOT NULL DEFAULT '',
             email TEXT NOT NULL DEFAULT '',
             city TEXT NOT NULL DEFAULT '',
+            message TEXT NOT NULL DEFAULT '',
             project_interest TEXT NOT NULL DEFAULT 'Property Haven',
             purpose TEXT NOT NULL DEFAULT '',
             budget TEXT NOT NULL DEFAULT '',
@@ -119,10 +132,14 @@ function ph_db(): array
             requested_document TEXT NOT NULL DEFAULT 'General Enquiry',
             form_type TEXT NOT NULL DEFAULT 'Website Enquiry',
             status TEXT NOT NULL DEFAULT 'new',
+            submission_state TEXT NOT NULL DEFAULT 'submitted',
+            draft_token TEXT NOT NULL DEFAULT '',
+            draft_opted_in INTEGER NOT NULL DEFAULT 0,
             notes TEXT NOT NULL DEFAULT '',
             ip_address TEXT NOT NULL DEFAULT '',
             user_agent TEXT NOT NULL DEFAULT '',
-            created_at TEXT NOT NULL DEFAULT (datetime('now'))
+            created_at TEXT NOT NULL DEFAULT (datetime('now')),
+            updated_at TEXT NOT NULL DEFAULT (datetime('now'))
         );
     ");
 

@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
-import type { EnquiryRecord, EnquiryStatus } from '@/lib/db';
+import type { EnquiryRecord, EnquiryStatus, SubmissionState } from '@/lib/db';
 
 const IS_PHP_MODE = process.env.NEXT_PUBLIC_API_MODE === 'php';
 
@@ -13,24 +13,50 @@ const STATUS_OPTIONS: Array<{ value: EnquiryStatus; label: string }> = [
   { value: 'closed', label: 'Closed' }
 ];
 
+interface CrmCounts {
+  total: number;
+  submitted_total?: number;
+  incomplete_total?: number;
+  new: number;
+  contacted: number;
+  site_visit: number;
+  closed: number;
+}
+
 export default function AdminLeadsClient() {
   const [adminKey, setAdminKey] = useState('');
   const [authenticated, setAuthenticated] = useState(false);
   const [authError, setAuthError] = useState('');
   const [loading, setLoading] = useState(false);
 
+  const [crmTab, setCrmTab] = useState<SubmissionState>('submitted');
   const [enquiries, setEnquiries] = useState<EnquiryRecord[]>([]);
-  const [counts, setCounts] = useState({ total: 0, new: 0, contacted: 0, site_visit: 0, closed: 0 });
+  const [counts, setCounts] = useState<CrmCounts>({
+    total: 0,
+    submitted_total: 0,
+    incomplete_total: 0,
+    new: 0,
+    contacted: 0,
+    site_visit: 0,
+    closed: 0
+  });
   const [statusFilter, setStatusFilter] = useState('all');
   const [search, setSearch] = useState('');
   const [editingNotes, setEditingNotes] = useState<Record<number, string>>({});
+  const [savedNoticeId, setSavedNoticeId] = useState<number | null>(null);
 
   const fetchLeads = useCallback(
-    async (keyToUse: string, nextStatus = statusFilter, nextSearch = search) => {
+    async (
+      keyToUse: string,
+      nextTab: SubmissionState = crmTab,
+      nextStatus = statusFilter,
+      nextSearch = search
+    ) => {
       setLoading(true);
       setAuthError('');
       try {
         const params = new URLSearchParams();
+        params.set('submission_state', nextTab);
         if (nextStatus !== 'all') params.set('status', nextStatus);
         if (nextSearch.trim()) params.set('search', nextSearch.trim());
 
@@ -50,7 +76,7 @@ export default function AdminLeadsClient() {
           success: boolean;
           message?: string;
           detail?: string;
-          counts: typeof counts;
+          counts: CrmCounts;
           enquiries: EnquiryRecord[];
         };
 
@@ -70,20 +96,28 @@ export default function AdminLeadsClient() {
         setLoading(false);
       }
     },
-    [search, statusFilter]
+    [crmTab, search, statusFilter]
   );
 
   useEffect(() => {
     const saved = sessionStorage.getItem('ph_admin_key');
     if (saved) {
       setAdminKey(saved);
-      fetchLeads(saved);
+      fetchLeads(saved, crmTab, statusFilter, search);
     }
-  }, [fetchLeads]);
+    // Initial session restore only
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
-    fetchLeads(adminKey);
+    fetchLeads(adminKey, crmTab, statusFilter, search);
+  };
+
+  const handleTabSwitch = (nextTab: SubmissionState) => {
+    setCrmTab(nextTab);
+    setStatusFilter('all');
+    fetchLeads(adminKey, nextTab, 'all', search);
   };
 
   const handleStatusChange = async (id: number, status: EnquiryStatus) => {
@@ -99,7 +133,7 @@ export default function AdminLeadsClient() {
           body: JSON.stringify({ status })
         });
     if (res.ok) {
-      fetchLeads(adminKey);
+      fetchLeads(adminKey, crmTab, statusFilter, search);
     }
   };
 
@@ -117,28 +151,15 @@ export default function AdminLeadsClient() {
           body: JSON.stringify({ notes })
         });
     if (res.ok) {
-      fetchLeads(adminKey);
-    }
-  };
-
-  const handleDelete = async (id: number) => {
-    const res = IS_PHP_MODE
-      ? await fetch('/api/enquiries-update.php', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'x-admin-key': adminKey },
-          body: JSON.stringify({ _action: 'delete', id })
-        })
-      : await fetch(`/api/enquiries/${id}`, {
-          method: 'DELETE',
-          headers: { 'x-admin-key': adminKey }
-        });
-    if (res.ok) {
-      fetchLeads(adminKey);
+      setSavedNoticeId(id);
+      window.setTimeout(() => setSavedNoticeId((prev) => (prev === id ? null : prev)), 1500);
+      fetchLeads(adminKey, crmTab, statusFilter, search);
     }
   };
 
   const handleExportCsv = async () => {
-    const exportUrl = IS_PHP_MODE ? '/api/enquiries-export.php' : '/api/enquiries/export';
+    const baseExport = IS_PHP_MODE ? '/api/enquiries-export.php' : '/api/enquiries/export';
+    const exportUrl = `${baseExport}?submission_state=${crmTab}`;
     const res = await fetch(exportUrl, {
       headers: { 'x-admin-key': adminKey }
     });
@@ -147,7 +168,10 @@ export default function AdminLeadsClient() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'property-haven-enquiries.csv';
+    a.download =
+      crmTab === 'incomplete'
+        ? 'property-haven-incomplete-drafts.csv'
+        : 'property-haven-submitted-leads.csv';
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -157,9 +181,9 @@ export default function AdminLeadsClient() {
       <div style={{ minHeight: '100vh', background: '#0A1826', color: '#F8F3EA', display: 'grid', placeItems: 'center', padding: 20 }}>
         <div style={{ width: '100%', maxWidth: 420, background: '#0F2237', border: '1px solid rgba(248,243,234,0.16)', borderRadius: 8, padding: 32 }}>
           <div className="eyebrow">Property Haven Admin</div>
-          <h1 style={{ fontSize: 26, marginBottom: 8 }}>Enquiry Database</h1>
+          <h1 style={{ fontSize: 26, marginBottom: 8 }}>Enquiry &amp; Recovery CRM</h1>
           <p style={{ fontSize: 13.5, opacity: 0.8, marginBottom: 22 }}>
-            Enter your admin access key (configured in <code>.env.local</code>) to view and manage captured customer leads.
+            Enter your admin access key to view submitted customer leads and opted-in incomplete form drafts.
           </p>
           <form onSubmit={handleLogin}>
             <div className="field">
@@ -192,6 +216,9 @@ export default function AdminLeadsClient() {
     );
   }
 
+  const submittedCount = counts.submitted_total ?? (crmTab === 'submitted' ? counts.total : 0);
+  const incompleteCount = counts.incomplete_total ?? (crmTab === 'incomplete' ? counts.total : 0);
+
   return (
     <div style={{ minHeight: '100vh', background: '#F8F3EA', color: '#1E1912' }}>
       <header style={{ background: '#0A1826', color: '#F8F3EA', padding: '16px 0' }}>
@@ -201,12 +228,12 @@ export default function AdminLeadsClient() {
               <img src="/images/property-haven-logo.webp" alt="PropertyHaven" width={174} height={34} />
             </Link>
             <span className="mono" style={{ fontSize: 12, color: '#D8B879', letterSpacing: '0.08em', textTransform: 'uppercase' }}>
-              SQLite Lead CRM
+              Leads &amp; Draft Recovery CRM
             </span>
           </div>
           <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
             <button type="button" className="btn btn-primary" style={{ padding: '10px 18px', minHeight: 40 }} onClick={handleExportCsv}>
-              Export CSV
+              Export {crmTab === 'incomplete' ? 'Incomplete Drafts' : 'Submitted Leads'} CSV
             </button>
             <button
               type="button"
@@ -224,11 +251,99 @@ export default function AdminLeadsClient() {
         </div>
       </header>
 
-      <main className="wrap" style={{ paddingTop: 32, paddingBottom: 60 }}>
+      <main className="wrap" style={{ paddingTop: 28, paddingBottom: 60 }}>
+        {/* Two Separate CRM Views: Submitted vs Incomplete Draft Recovery */}
+        <div
+          role="tablist"
+          aria-label="CRM views"
+          style={{
+            display: 'flex',
+            gap: 12,
+            flexWrap: 'wrap',
+            marginBottom: 24,
+            borderBottom: '2px solid #E5DAC6',
+            paddingBottom: 14
+          }}
+        >
+          <button
+            type="button"
+            role="tab"
+            aria-selected={crmTab === 'submitted'}
+            onClick={() => handleTabSwitch('submitted')}
+            style={{
+              padding: '12px 20px',
+              borderRadius: 6,
+              border: crmTab === 'submitted' ? '2px solid #0A1826' : '1px solid #C8BDA8',
+              background: crmTab === 'submitted' ? '#0A1826' : '#ffffff',
+              color: crmTab === 'submitted' ? '#F8F3EA' : '#1E1912',
+              fontWeight: 700,
+              fontSize: 14,
+              cursor: 'pointer',
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 10
+            }}
+          >
+            <span>Submitted Leads CRM</span>
+            <span
+              className="mono"
+              style={{
+                background: crmTab === 'submitted' ? '#C7954B' : '#EFE6D5',
+                color: '#0A1826',
+                padding: '2px 8px',
+                borderRadius: 99,
+                fontSize: 12
+              }}
+            >
+              {submittedCount}
+            </span>
+          </button>
+
+          <button
+            type="button"
+            role="tab"
+            aria-selected={crmTab === 'incomplete'}
+            onClick={() => handleTabSwitch('incomplete')}
+            style={{
+              padding: '12px 20px',
+              borderRadius: 6,
+              border: crmTab === 'incomplete' ? '2px solid #8f682f' : '1px solid #C8BDA8',
+              background: crmTab === 'incomplete' ? '#8f682f' : '#ffffff',
+              color: crmTab === 'incomplete' ? '#ffffff' : '#1E1912',
+              fontWeight: 700,
+              fontSize: 14,
+              cursor: 'pointer',
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 10
+            }}
+          >
+            <span>Incomplete / Draft Recovery CRM</span>
+            <span
+              className="mono"
+              style={{
+                background: crmTab === 'incomplete' ? '#F8F3EA' : '#EFE6D5',
+                color: '#1E1912',
+                padding: '2px 8px',
+                borderRadius: 99,
+                fontSize: 12
+              }}
+            >
+              {incompleteCount}
+            </span>
+          </button>
+        </div>
+
+        <p style={{ fontSize: 13.5, color: '#4A4234', marginBottom: 18 }}>
+          {crmTab === 'submitted'
+            ? 'Showing completed enquiries submitted by customers. Records cannot be deleted for audit integrity.'
+            : 'Showing opted-in incomplete form drafts from visitors who entered details and left before clicking Submit. If they later submit, their draft automatically upgrades to Submitted Leads without duplicating.'}
+        </p>
+
         {/* KPI Cards */}
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: 14, marginBottom: 24 }}>
           {[
-            { label: 'Total Leads', val: counts.total },
+            { label: crmTab === 'incomplete' ? 'Total Incomplete' : 'Total Submitted', val: counts.total },
             { label: 'New', val: counts.new },
             { label: 'Contacted', val: counts.contacted },
             { label: 'Site Visits', val: counts.site_visit },
@@ -248,7 +363,7 @@ export default function AdminLeadsClient() {
           <input
             type="search"
             aria-label="Search leads"
-            placeholder="Search name, phone, email, city…"
+            placeholder="Search name, phone, email, city, message…"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             style={{ flex: '1 1 260px', padding: '10px 14px', minHeight: 44, border: '1px solid #C8BDA8', borderRadius: 4, background: '#fff' }}
@@ -258,7 +373,7 @@ export default function AdminLeadsClient() {
             value={statusFilter}
             onChange={(e) => {
               setStatusFilter(e.target.value);
-              fetchLeads(adminKey, e.target.value, search);
+              fetchLeads(adminKey, crmTab, e.target.value, search);
             }}
             style={{ padding: '10px 14px', minHeight: 44, border: '1px solid #C8BDA8', borderRadius: 4, background: '#fff' }}
           >
@@ -273,13 +388,13 @@ export default function AdminLeadsClient() {
             type="button"
             className="btn btn-dark"
             style={{ padding: '10px 20px', minHeight: 44 }}
-            onClick={() => fetchLeads(adminKey, statusFilter, search)}
+            onClick={() => fetchLeads(adminKey, crmTab, statusFilter, search)}
           >
             {loading ? 'Refreshing…' : 'Refresh'}
           </button>
         </div>
 
-        {/* Leads Table */}
+        {/* Leads Table (Delete Disabled) */}
         <div style={{ background: '#fff', border: '1px solid #E5DAC6', borderRadius: 6, overflowX: 'auto' }}>
           <table className="pricing-table" style={{ minWidth: 960 }}>
             <thead>
@@ -287,32 +402,53 @@ export default function AdminLeadsClient() {
                 <th>#</th>
                 <th>Contact</th>
                 <th>City</th>
-                <th>Project &amp; Buying Preferences</th>
+                <th>Project, Preferences &amp; Message</th>
                 <th>Status</th>
-                <th>Notes</th>
-                <th>Created (UTC)</th>
-                <th>Action</th>
+                <th>CRM Notes</th>
+                <th>Timestamps (UTC)</th>
               </tr>
             </thead>
             <tbody>
               {enquiries.length === 0 ? (
                 <tr>
-                  <td colSpan={8} style={{ textAlign: 'center', padding: 36, color: '#4A4234' }}>
-                    No enquiries found yet. Submit a form on the homepage to see records stored in the database.
+                  <td colSpan={7} style={{ textAlign: 'center', padding: 36, color: '#4A4234' }}>
+                    {crmTab === 'incomplete'
+                      ? 'No incomplete drafts captured yet. Drafts appear when visitors opt in to save progress and leave before submitting.'
+                      : 'No submitted enquiries found yet.'}
                   </td>
                 </tr>
               ) : (
                 enquiries.map((lead) => (
                   <tr key={lead.id}>
-                    <td>#{lead.id}</td>
                     <td>
-                      <strong>{lead.name}</strong>
-                      <div>
-                        <a href={`tel:+91${lead.phone}`} style={{ color: '#B58A4A', fontWeight: 600 }}>
-                          +91 {lead.phone}
-                        </a>
+                      <strong>#{lead.id}</strong>
+                      <div style={{ marginTop: 4 }}>
+                        <span
+                          className="mono"
+                          style={{
+                            fontSize: 10,
+                            padding: '2px 6px',
+                            borderRadius: 4,
+                            background: lead.submission_state === 'incomplete' ? '#FFF4D9' : '#E7F5EC',
+                            color: lead.submission_state === 'incomplete' ? '#8A5A00' : '#1E6B3A'
+                          }}
+                        >
+                          {lead.submission_state === 'incomplete' ? 'DRAFT' : 'SUBMITTED'}
+                        </span>
                       </div>
-                      {lead.email && <small>{lead.email}</small>}
+                    </td>
+                    <td>
+                      <strong>{lead.name || '(No name yet)'}</strong>
+                      <div>
+                        {lead.phone ? (
+                          <a href={`tel:+91${lead.phone}`} style={{ color: '#B58A4A', fontWeight: 600 }}>
+                            {lead.phone.length === 10 ? `+91 ${lead.phone}` : lead.phone}
+                          </a>
+                        ) : (
+                          <small style={{ color: '#8A8170' }}>No phone entered</small>
+                        )}
+                      </div>
+                      {lead.email && <small style={{ display: 'block' }}>{lead.email}</small>}
                     </td>
                     <td>{lead.city || '—'}</td>
                     <td>
@@ -328,10 +464,25 @@ export default function AdminLeadsClient() {
                           {[lead.timeline, lead.financing].filter(Boolean).join(' · ')}
                         </small>
                       )}
+                      {lead.message && (
+                        <small
+                          style={{
+                            display: 'block',
+                            marginTop: 6,
+                            padding: '6px 8px',
+                            background: '#FAF6EE',
+                            borderLeft: '2px solid #C7954B',
+                            color: '#1E1912',
+                            opacity: 1
+                          }}
+                        >
+                          &ldquo;{lead.message}&rdquo;
+                        </small>
+                      )}
                     </td>
                     <td>
                       <select
-                        aria-label={`Status for ${lead.name}`}
+                        aria-label={`Status for ${lead.name || `#${lead.id}`}`}
                         value={lead.status}
                         onChange={(e) => handleStatusChange(lead.id, e.target.value as EnquiryStatus)}
                         style={{ padding: '6px 8px', borderRadius: 4, border: '1px solid #C8BDA8', background: '#FAF6EE' }}
@@ -344,10 +495,10 @@ export default function AdminLeadsClient() {
                       </select>
                     </td>
                     <td>
-                      <div style={{ display: 'flex', gap: 6 }}>
+                      <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
                         <input
                           type="text"
-                          aria-label={`Notes for ${lead.name}`}
+                          aria-label={`Notes for ${lead.name || `#${lead.id}`}`}
                           placeholder="Add note…"
                           value={editingNotes[lead.id] ?? lead.notes ?? ''}
                           onChange={(e) => setEditingNotes((prev) => ({ ...prev, [lead.id]: e.target.value }))}
@@ -358,21 +509,17 @@ export default function AdminLeadsClient() {
                           onClick={() => handleSaveNotes(lead.id)}
                           style={{ padding: '6px 10px', borderRadius: 4, border: '1px solid #B58A4A', background: '#B58A4A', color: '#fff', cursor: 'pointer', fontSize: 12 }}
                         >
-                          Save
+                          {savedNoticeId === lead.id ? 'Saved' : 'Save'}
                         </button>
                       </div>
                     </td>
                     <td>
-                      <small>{lead.created_at}</small>
-                    </td>
-                    <td>
-                      <button
-                        type="button"
-                        onClick={() => handleDelete(lead.id)}
-                        style={{ padding: '6px 10px', borderRadius: 4, border: '1px solid #d9534f', background: '#fff', color: '#b42318', cursor: 'pointer', fontSize: 12 }}
-                      >
-                        Delete
-                      </button>
+                      <small style={{ display: 'block' }}>Created: {lead.created_at}</small>
+                      {lead.updated_at && lead.updated_at !== lead.created_at && (
+                        <small style={{ display: 'block', color: '#8f682f', marginTop: 3 }}>
+                          Updated: {lead.updated_at}
+                        </small>
+                      )}
                     </td>
                   </tr>
                 ))

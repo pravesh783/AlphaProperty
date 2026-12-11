@@ -796,7 +796,8 @@ p {
 }
 
 .assess-field input,
-.assess-field select {
+.assess-field select,
+.assess-field textarea {
   width: 100%;
   min-height: 44px;
   padding: 10px 12px;
@@ -806,6 +807,52 @@ p {
   font-family: inherit;
   color: #1E1912;
   background: #ffffff;
+}
+
+.assess-field textarea {
+  min-height: 68px;
+  resize: vertical;
+}
+
+.draft-optin-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin: 10px 0 14px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--ivory-100);
+  opacity: 0.92;
+  cursor: pointer;
+}
+
+.draft-optin-label input[type='checkbox'] {
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+  accent-color: var(--copper-500);
+  flex: none;
+  cursor: pointer;
+}
+
+.full-form .draft-optin-label,
+.assess-card .draft-optin-label {
+  color: #3d3426;
+}
+
+.draft-status-note {
+  font-size: 11px;
+  color: #2c6e49;
+  margin: -6px 0 10px;
+  font-weight: 500;
+}
+
+.lead-form .draft-status-note {
+  color: #8ce0ad;
+}
+
+.full-form .draft-status-note {
+  color: #2c6e49;
 }
 
 .assess-field.invalid input {

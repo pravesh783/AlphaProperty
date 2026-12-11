@@ -12,20 +12,15 @@ $body = is_string($raw) && $raw !== '' ? (json_decode($raw, true) ?: []) : [];
 $action = (string) ($body['_action'] ?? 'update');
 $id = (int) ($body['id'] ?? $_GET['id'] ?? 0);
 
+if ($action === 'delete' || strtoupper($_SERVER['REQUEST_METHOD'] ?? '') === 'DELETE') {
+    ph_json(['success' => false, 'message' => 'Deleting enquiries is disabled.'], 405);
+}
+
 if ($id <= 0) {
     ph_json(['success' => false, 'message' => 'Invalid enquiry ID.'], 400);
 }
 
-['pdo' => $pdo] = ph_db();
-
-if ($action === 'delete' || strtoupper($_SERVER['REQUEST_METHOD'] ?? '') === 'DELETE') {
-    $stmt = $pdo->prepare('DELETE FROM enquiries WHERE id = ?');
-    $stmt->execute([$id]);
-    if ($stmt->rowCount() === 0) {
-        ph_json(['success' => false, 'message' => 'Enquiry not found.'], 404);
-    }
-    ph_json(['success' => true]);
-}
+['pdo' => $pdo, 'driver' => $driver] = ph_db();
 
 $validStatuses = ['new', 'contacted', 'site_visit', 'closed'];
 $existingStmt = $pdo->prepare('SELECT * FROM enquiries WHERE id = ?');
@@ -46,8 +41,9 @@ if (isset($body['status'])) {
 }
 
 $nextNotes = isset($body['notes']) ? mb_substr((string) $body['notes'], 0, 1000) : (string) $existing['notes'];
+$nowExpr = $driver === 'mysql' ? 'CURRENT_TIMESTAMP' : "datetime('now')";
 
-$upd = $pdo->prepare('UPDATE enquiries SET status = ?, notes = ? WHERE id = ?');
+$upd = $pdo->prepare("UPDATE enquiries SET status = ?, notes = ?, updated_at = $nowExpr WHERE id = ?");
 $upd->execute([$nextStatus, $nextNotes, $id]);
 
 $existingStmt->execute([$id]);

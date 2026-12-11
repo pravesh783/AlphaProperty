@@ -1,8 +1,17 @@
 'use client';
 
-import { useId, useRef, useState } from 'react';
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { buildWhatsAppUrl } from '@/lib/site';
+import {
+  clearDraftToken,
+  DraftPayload,
+  getEnquiryEndpoint,
+  getOrCreateDraftToken,
+  hasRecoverableDraftInput,
+  saveDraftRequest,
+  sendDraftBeacon
+} from '@/lib/draftRecovery';
 
 const DEFAULT_STUDIO_PURPOSES = ['Investment', 'Personal Use', 'Rental Income', 'Business / Office Use'];
 export const RETAIL_PURPOSES = ['Retail Shop', 'Brand Showroom', 'Food Court / F&B', 'Commercial Investment'];
@@ -55,6 +64,11 @@ export default function StudioAssessmentForm({
   const nameRef = useRef<HTMLInputElement>(null);
   const phoneRef = useRef<HTMLInputElement>(null);
 
+  const storageKey = useMemo(
+    () => `ph_draft_assess_${fixedProject.toLowerCase().replace(/[^a-z0-9]+/g, '_')}`,
+    [fixedProject]
+  );
+
   const [step, setStep] = useState<1 | 2 | 3>(1);
   const [purpose, setPurpose] = useState(purposeOptions[0]);
   const [budget, setBudget] = useState(budgetOptions[0]);
@@ -65,12 +79,107 @@ export default function StudioAssessmentForm({
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
+  const [message, setMessage] = useState('');
+  const [draftOptIn, setDraftOptIn] = useState(false);
+  const [draftSavedAt, setDraftSavedAt] = useState('');
   const [botcheck, setBotcheck] = useState('');
 
   const [errors, setErrors] = useState<{ name?: string; phone?: string; email?: string }>({});
   const [submitting, setSubmitting] = useState(false);
   const [serverError, setServerError] = useState('');
   const [submitted, setSubmitted] = useState(false);
+
+  const submittedRef = useRef(false);
+  const latestDraftRef = useRef<DraftPayload | null>(null);
+  const debounceTimerRef = useRef<number | null>(null);
+
+  const buildDraftPayload = useCallback(
+    (state: 'incomplete' | 'submitted'): DraftPayload => ({
+      name: name.trim(),
+      phone: phone.trim(),
+      email: email.trim(),
+      city: city.trim(),
+      message: message.trim(),
+      project_interest: fixedProject,
+      purpose,
+      budget,
+      timeline,
+      financing,
+      botcheck,
+      requested_document: requestedDocument || `${fixedProject} — Price & Floor Plans`,
+      form_type: `3-Step Assessment (${fixedProject})`,
+      submission_state: state,
+      draft_token: getOrCreateDraftToken(storageKey),
+      draft_opted_in: draftOptIn
+    }),
+    [
+      name,
+      phone,
+      email,
+      city,
+      message,
+      fixedProject,
+      purpose,
+      budget,
+      timeline,
+      financing,
+      botcheck,
+      requestedDocument,
+      storageKey,
+      draftOptIn
+    ]
+  );
+
+  useEffect(() => {
+    if (submittedRef.current || !draftOptIn) {
+      latestDraftRef.current = null;
+      return;
+    }
+
+    const payload = buildDraftPayload('incomplete');
+    if (!hasRecoverableDraftInput(payload)) {
+      latestDraftRef.current = null;
+      return;
+    }
+
+    latestDraftRef.current = payload;
+    if (debounceTimerRef.current) {
+      window.clearTimeout(debounceTimerRef.current);
+    }
+    debounceTimerRef.current = window.setTimeout(async () => {
+      if (submittedRef.current) return;
+      const ok = await saveDraftRequest(getEnquiryEndpoint(), payload);
+      if (ok && !submittedRef.current) {
+        setDraftSavedAt(new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }));
+      }
+    }, 1000);
+
+    return () => {
+      if (debounceTimerRef.current) {
+        window.clearTimeout(debounceTimerRef.current);
+      }
+    };
+  }, [buildDraftPayload, draftOptIn]);
+
+  useEffect(() => {
+    const flushBeacon = () => {
+      if (submittedRef.current || !latestDraftRef.current) return;
+      sendDraftBeacon(getEnquiryEndpoint(), latestDraftRef.current);
+    };
+
+    const onVisibility = () => {
+      if (document.visibilityState === 'hidden') {
+        flushBeacon();
+      }
+    };
+
+    window.addEventListener('pagehide', flushBeacon);
+    document.addEventListener('visibilitychange', onVisibility);
+    return () => {
+      window.removeEventListener('pagehide', flushBeacon);
+      document.removeEventListener('visibilitychange', onVisibility);
+    };
+  }, []);
 
   const goToStep = (next: 1 | 2 | 3) => {
     setStep(next);
@@ -126,28 +235,20 @@ export default function StudioAssessmentForm({
 
     if (!validateContact()) return;
 
+    if (debounceTimerRef.current) {
+      window.clearTimeout(debounceTimerRef.current);
+      debounceTimerRef.current = null;
+    }
+
     setSubmitting(true);
-    const isPhpMode = process.env.NEXT_PUBLIC_API_MODE === 'php';
-    const endpoint = isPhpMode ? '/api/enquiries.php' : '/api/enquiries';
+    const endpoint = getEnquiryEndpoint();
+    const finalPayload = buildDraftPayload('submitted');
 
     try {
       const res = await fetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({
-          name: name.trim(),
-          phone: phone.trim(),
-          email: email.trim(),
-          city: city.trim(),
-          project_interest: fixedProject,
-          purpose,
-          budget,
-          timeline,
-          financing,
-          botcheck,
-          requested_document: requestedDocument || `${fixedProject} — Price & Floor Plans`,
-          form_type: `3-Step Assessment (${fixedProject})`
-        })
+        body: JSON.stringify(finalPayload)
       });
 
       const json = (await res.json()) as { success?: boolean; message?: string };
@@ -157,7 +258,11 @@ export default function StudioAssessmentForm({
         return;
       }
 
+      submittedRef.current = true;
+      latestDraftRef.current = null;
+      clearDraftToken(storageKey);
       setSubmitted(true);
+
       const win = window as Window & { dataLayer?: Array<Record<string, unknown>> };
       win.dataLayer = win.dataLayer || [];
       win.dataLayer.push({
@@ -432,7 +537,7 @@ export default function StudioAssessmentForm({
                   autoCorrect="off"
                   autoCapitalize="none"
                   spellCheck={false}
-                  enterKeyHint="done"
+                  enterKeyHint="next"
                   value={email}
                   aria-invalid={Boolean(errors.email)}
                   onChange={(e) => {
@@ -442,6 +547,32 @@ export default function StudioAssessmentForm({
                 />
                 {errors.email && <div className="assess-err">{errors.email}</div>}
               </div>
+
+              <div className="assess-field">
+                <label htmlFor={`${uid}-message`}>Message (optional)</label>
+                <textarea
+                  id={`${uid}-message`}
+                  rows={2}
+                  placeholder="Preferred floor, unit size, or any question…"
+                  value={message}
+                  onChange={(e) => setMessage(e.target.value)}
+                />
+              </div>
+
+              <label htmlFor={`${uid}-draft-optin`} className="draft-optin-label">
+                <input
+                  id={`${uid}-draft-optin`}
+                  type="checkbox"
+                  checked={draftOptIn}
+                  onChange={(e) => setDraftOptIn(e.target.checked)}
+                />
+                <span>Save my contact details as a recoverable draft if I leave before submitting</span>
+              </label>
+              {draftOptIn && draftSavedAt && (
+                <p className="draft-status-note">
+                  Draft saved at {draftSavedAt} — submitting will finalize this record.
+                </p>
+              )}
 
               {serverError && (
                 <p className="assess-err" role="alert" style={{ marginBottom: 10 }}>

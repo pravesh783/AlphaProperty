@@ -1,8 +1,17 @@
 'use client';
 
-import { useId, useRef, useState } from 'react';
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { buildWhatsAppUrl } from '@/lib/site';
+import {
+  clearDraftToken,
+  DraftPayload,
+  getEnquiryEndpoint,
+  getOrCreateDraftToken,
+  hasRecoverableDraftInput,
+  saveDraftRequest,
+  sendDraftBeacon
+} from '@/lib/draftRecovery';
 
 interface EnquiryFormProps {
   variant: 'main' | 'popup';
@@ -19,7 +28,7 @@ interface EnquiryFormProps {
   onEngaged?: () => void;
 }
 
-type FieldKey = 'name' | 'phone' | 'email' | 'city';
+type FieldKey = 'name' | 'phone' | 'email' | 'city' | 'message';
 
 const PHONE_RE = /^[6-9]\d{9}$/;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -44,13 +53,94 @@ export default function EnquiryForm({
   const phoneRef = useRef<HTMLInputElement>(null);
   const emailRef = useRef<HTMLInputElement>(null);
   const cityRef = useRef<HTMLInputElement>(null);
+  const messageRef = useRef<HTMLTextAreaElement>(null);
 
-  const [values, setValues] = useState({ name: '', phone: '', email: '', city: '', botcheck: '' });
+  const storageKey = useMemo(
+    () => `ph_draft_${variant}_${fixedProject.toLowerCase().replace(/[^a-z0-9]+/g, '_')}`,
+    [variant, fixedProject]
+  );
+
+  const [values, setValues] = useState({ name: '', phone: '', email: '', city: '', message: '', botcheck: '' });
+  const [draftOptIn, setDraftOptIn] = useState(false);
+  const [draftSavedAt, setDraftSavedAt] = useState<string>('');
   const [errors, setErrors] = useState<Partial<Record<FieldKey, string>>>({});
   const [touched, setTouched] = useState<Partial<Record<FieldKey, boolean>>>({});
   const [submitting, setSubmitting] = useState(false);
   const [serverError, setServerError] = useState('');
   const [submitted, setSubmitted] = useState(false);
+
+  const submittedRef = useRef(false);
+  const latestDraftRef = useRef<DraftPayload | null>(null);
+  const debounceTimerRef = useRef<number | null>(null);
+
+  const buildDraftPayload = useCallback(
+    (state: 'incomplete' | 'submitted'): DraftPayload => ({
+      name: values.name.trim(),
+      phone: values.phone.trim(),
+      email: values.email.trim(),
+      city: values.city.trim(),
+      message: values.message.trim(),
+      project_interest: fixedProject,
+      botcheck: values.botcheck,
+      requested_document: requestedDocument,
+      form_type: variant === 'popup' ? `Popup callback (${fixedProject})` : `Main contact (${fixedProject})`,
+      submission_state: state,
+      draft_token: getOrCreateDraftToken(storageKey),
+      draft_opted_in: draftOptIn
+    }),
+    [values, fixedProject, requestedDocument, variant, storageKey, draftOptIn]
+  );
+
+  useEffect(() => {
+    if (submittedRef.current || !draftOptIn) {
+      latestDraftRef.current = null;
+      return;
+    }
+
+    const payload = buildDraftPayload('incomplete');
+    if (!hasRecoverableDraftInput(payload)) {
+      latestDraftRef.current = null;
+      return;
+    }
+
+    latestDraftRef.current = payload;
+    if (debounceTimerRef.current) {
+      window.clearTimeout(debounceTimerRef.current);
+    }
+    debounceTimerRef.current = window.setTimeout(async () => {
+      if (submittedRef.current) return;
+      const ok = await saveDraftRequest(getEnquiryEndpoint(), payload);
+      if (ok && !submittedRef.current) {
+        setDraftSavedAt(new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }));
+      }
+    }, 1000);
+
+    return () => {
+      if (debounceTimerRef.current) {
+        window.clearTimeout(debounceTimerRef.current);
+      }
+    };
+  }, [buildDraftPayload, draftOptIn]);
+
+  useEffect(() => {
+    const flushBeacon = () => {
+      if (submittedRef.current || !latestDraftRef.current) return;
+      sendDraftBeacon(getEnquiryEndpoint(), latestDraftRef.current);
+    };
+
+    const onVisibility = () => {
+      if (document.visibilityState === 'hidden') {
+        flushBeacon();
+      }
+    };
+
+    window.addEventListener('pagehide', flushBeacon);
+    document.addEventListener('visibilitychange', onVisibility);
+    return () => {
+      window.removeEventListener('pagehide', flushBeacon);
+      document.removeEventListener('visibilitychange', onVisibility);
+    };
+  }, []);
 
   const validateField = (key: FieldKey, rawValue: string): string => {
     const val = rawValue.trim();
@@ -109,28 +199,25 @@ export default function EnquiryForm({
     setTouched({ name: true, phone: true, email: true, city: true });
 
     if (firstInvalid) {
-      const refMap = { name: nameRef, phone: phoneRef, email: emailRef, city: cityRef };
+      const refMap = { name: nameRef, phone: phoneRef, email: emailRef, city: cityRef, message: messageRef };
       refMap[firstInvalid].current?.focus();
       return;
     }
 
+    if (debounceTimerRef.current) {
+      window.clearTimeout(debounceTimerRef.current);
+      debounceTimerRef.current = null;
+    }
+
     setSubmitting(true);
-    const isPhpMode = process.env.NEXT_PUBLIC_API_MODE === 'php';
-    const endpoint = isPhpMode ? '/api/enquiries.php' : '/api/enquiries';
+    const endpoint = getEnquiryEndpoint();
+    const finalPayload = buildDraftPayload('submitted');
+
     try {
       const res = await fetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({
-          name: values.name,
-          phone: values.phone,
-          email: values.email,
-          city: values.city,
-          project_interest: fixedProject,
-          botcheck: values.botcheck,
-          requested_document: requestedDocument,
-          form_type: variant === 'popup' ? `Popup callback (${fixedProject})` : `Main contact (${fixedProject})`
-        })
+        body: JSON.stringify(finalPayload)
       });
       const json = (await res.json()) as { success?: boolean; message?: string };
       if (!res.ok || !json.success) {
@@ -141,7 +228,11 @@ export default function EnquiryForm({
         return;
       }
 
+      submittedRef.current = true;
+      latestDraftRef.current = null;
+      clearDraftToken(storageKey);
       setSubmitted(true);
+
       const win = window as Window & { dataLayer?: Array<Record<string, unknown>> };
       win.dataLayer = win.dataLayer || [];
       win.dataLayer.push({
@@ -191,6 +282,8 @@ export default function EnquiryForm({
   const phoneId = `${uid}-phone`;
   const emailId = `${uid}-email`;
   const cityId = `${uid}-city`;
+  const messageId = `${uid}-message`;
+  const optInId = `${uid}-draft-optin`;
 
   const nameField = (
     <div className={`field${errors.name ? ' invalid' : ''}`}>
@@ -289,7 +382,7 @@ export default function EnquiryForm({
         type="text"
         placeholder="City"
         autoComplete="address-level2"
-        enterKeyHint="done"
+        enterKeyHint="next"
         value={values.city}
         aria-invalid={Boolean(errors.city)}
         aria-describedby={`${cityId}-err`}
@@ -301,6 +394,21 @@ export default function EnquiryForm({
           {errors.city}
         </div>
       )}
+    </div>
+  );
+
+  const messageField = (
+    <div className="field">
+      <label htmlFor={messageId}>Message (optional)</label>
+      <textarea
+        ref={messageRef}
+        id={messageId}
+        name="message"
+        rows={2}
+        placeholder="Tell us your preferred floor, unit size, or any questions…"
+        value={values.message}
+        onChange={(e) => handleChange('message', e.target.value)}
+      />
     </div>
   );
 
@@ -340,6 +448,7 @@ export default function EnquiryForm({
             {emailField}
             {cityField}
           </div>
+          {messageField}
         </>
       ) : (
         <>
@@ -347,7 +456,21 @@ export default function EnquiryForm({
           {emailField}
           {phoneField}
           {cityField}
+          {messageField}
         </>
+      )}
+
+      <label htmlFor={optInId} className="draft-optin-label">
+        <input
+          id={optInId}
+          type="checkbox"
+          checked={draftOptIn}
+          onChange={(e) => setDraftOptIn(e.target.checked)}
+        />
+        <span>Save my contact details as a recoverable draft if I leave before submitting</span>
+      </label>
+      {draftOptIn && draftSavedAt && (
+        <p className="draft-status-note">Draft saved at {draftSavedAt} — submitting will finalize this record.</p>
       )}
 
       <button type="submit" className="btn btn-primary btn-block" disabled={submitting}>
