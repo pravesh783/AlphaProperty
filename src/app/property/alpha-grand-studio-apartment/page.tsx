@@ -354,6 +354,7 @@ export default function AlphaGrandSuitePage() {
             </div>
             <div className="foot-bottom-links">
               <Link href="/">Commercial Home</Link>
+              <Link href="/hotel-suite-investment">Hotel Suite Investment</Link>
               <Link href="/property/patliputra-signature-park">Patliputra Signature Park</Link>
             </div>
           </div>

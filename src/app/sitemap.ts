@@ -19,6 +19,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9
     },
     {
+      url: `${SITE.url}/hotel-suite-investment`,
+      lastModified: now,
+      changeFrequency: 'weekly',
+      priority: 0.9
+    },
+    {
       url: `${SITE.url}/property/patliputra-signature-park`,
       lastModified: now,
       changeFrequency: 'weekly',

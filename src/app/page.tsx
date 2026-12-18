@@ -1083,6 +1083,7 @@ export default function HomePage() {
               <div className="foot-bottom-links">
                 <Link href="/">Commercial</Link>
                 <Link href="/property/alpha-grand-studio-apartment">Alpha Grand Suites</Link>
+                <Link href="/hotel-suite-investment">Hotel Suite Investment</Link>
                 <Link href="/property/patliputra-signature-park">Patliputra Signature Park</Link>
               </div>
             </div>
